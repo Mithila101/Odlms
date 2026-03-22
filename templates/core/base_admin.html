@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - ODLMS</title>
+  {% load static %}
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+ <!-- Bootstrap Icons -->
+  <link rel="icon" type="image/jpg" href="{% static 'img/logo.jpg' %}">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- DataTables CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.5/css/dataTables.bootstrap5.min.css">
+
+<!-- jQuery (DataTables dependency) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- DataTables JS -->
+<script src="https://cdn.datatables.net/1.13.5/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.5/js/dataTables.bootstrap5.min.js"></script>
+
+  <style>
+  body{ overflow-x:hidden; background:#f0f4f8; }
+
+.navbar {
+    background: linear-gradient(90deg, #7590ac, #597179);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.10);
+  }
+  .navbar.scrolled {
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+  }
+
+  .nav-avatar{
+    width: 34px;
+    height: 34px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.35);
+    box-shadow: 0 1px 3px rgba(0,0,0,.12);
+  }
+
+  .top-search {
+    width: 380px;
+    max-width: 45vw;
+  }
+  @media (max-width: 992px){
+    .top-search { width: 100%; max-width: 100%; }
+  }
+
+  .navbar .dropdown-menu { min-width: 240px; }
+
+
+
+  .navbar{
+    background: linear-gradient(90deg,#7590ac,#597179);
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+  }
+  .navbar-brand,.navbar-text{ color:#e7e5e5 !important; }
+
+  /* ✅ Sidebar */
+  .sidebar{
+    width:270px;
+    position:fixed;
+    top:56px;
+    left:0;
+    height:calc(100vh - 56px);
+    background: linear-gradient(180deg,#82a6cc,#90b6e7);
+    padding:14px 12px;
+    overflow-y:auto;
+    scrollbar-width:thin;
+    transition: transform .25s ease;
+    z-index:1030;
+  }
+  .sidebar::-webkit-scrollbar{ width:6px; }
+  .sidebar::-webkit-scrollbar-thumb{
+    background:rgba(0,0,0,.2);
+    border-radius:10px;
+  }
+
+  .sidebar-title{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    font-weight:800;
+    color:#0d1b2a;
+    margin:8px 0 14px;
+    font-size:18px;
+  }
+
+  .side-link{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width:100%;
+    padding:10px 12px;
+    margin:4px 0;
+    color:#0b1b2a;
+    text-decoration:none;
+    border-radius:10px;
+    font-size:15px;
+    transition: all .2s ease;
+  }
+  .side-link:hover{
+    background:rgba(255,255,255,.35);
+    transform:translateX(4px);
+    color:#0b1b2a;
+  }
+  .side-link.active{
+    background:rgba(255,255,255,.55);
+    font-weight:700;
+    box-shadow:0 1px 6px rgba(0,0,0,.08);
+  }
+
+  .side-btn{
+    border:0;
+    background:transparent;
+    text-align:left;
+    padding:10px 12px;
+    border-radius:10px;
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    font-size:15px;
+    color:#0b1b2a;
+    transition: all .2s ease;
+  }
+  .side-btn:hover{
+    background:rgba(255,255,255,.35);
+    transform:translateX(4px);
+  }
+
+  .submenu{
+    padding-left:12px;
+    margin-top:4px;
+  }
+  .submenu a{
+    padding:8px 12px;
+    font-size:14px;
+    border-radius:10px;
+  }
+
+  .content{
+    margin-left:270px;
+    padding:20px;
+    margin-top:56px;
+  }
+
+  /* ✅ Mobile responsive */
+  @media (max-width: 991px){
+    .sidebar{
+      transform:translateX(-105%);
+      box-shadow: 0 8px 30px rgba(0,0,0,.25);
+    }
+    .sidebar.show{ transform:translateX(0); }
+
+    .content{
+      margin-left:0;
+      padding:16px;
+    }
+
+    .sidebar-overlay{
+      display:none;
+      position:fixed;
+      inset:56px 0 0 0;
+      background:rgba(0,0,0,.25);
+      z-index:1029;
+    }
+    .sidebar-overlay.show{ display:block; }
+  }
+
+  /* navbar dropdown avatar optional */
+  .nav-avatar{
+    object-fit: cover;
+    border: 2px solid rgba(255,255,255,.4);
+    box-shadow: 0 1px 3px rgba(0,0,0,.15);
+  }
+  .navbar .dropdown-menu{ min-width:220px; }
+</style>
+</head>
+
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container-fluid">
+
+    <!-- ✅ Mobile: Sidebar Toggle (Hamburger) -->
+    <button class="btn btn-outline-light d-lg-none me-2"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#adminSidebarOffcanvas"
+            aria-controls="adminSidebarOffcanvas">
+      <i class="bi bi-list fs-5"></i>
+    </button>
+
+    <!-- ✅ Brand -->
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="{% url 'admin_dashboard' %}">
+      <img src="{% static 'img/logo.jpg' %}" alt="logo" style="width:28px;height:28px;border-radius:6px;object-fit:cover">
+      <span class="d-none d-sm-inline">ODLMS</span>
+    </a>
+
+    <!-- ✅ Right side -->
+    <div class="d-flex align-items-center gap-2 ms-auto">
+
+      <!-- Home icon -->
+      <a class="nav-link text-white d-flex align-items-center"
+         href="{% url 'home' %}"
+         target="_blank"
+         rel="noopener"
+         title="Open Homepage">
+        <i class="bi bi-house-door-fill fs-5"></i>
+      </a>
+
+      <!-- ✅ Search (Desktop visible, Mobile collapses) -->
+      <form class="d-none d-lg-flex top-search" method="get" action="#">
+        <div class="input-group input-group-sm">
+          <span class="input-group-text bg-white border-0">
+            <i class="bi bi-search"></i>
+          </span>
+          <input type="text" name="q" class="form-control border-0"
+                 placeholder="Search patients / invoices / doctors..." />
+          <button class="btn btn-light border-0" type="submit">Search</button>
+        </div>
+      </form>
+
+      <!-- ✅ Mobile search button -->
+      <button class="btn btn-outline-light d-lg-none"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#mobileTopSearch"
+              aria-expanded="false"
+              aria-controls="mobileTopSearch"
+              title="Search">
+        <i class="bi bi-search"></i>
+      </button>
+
+      <!-- ✅ Notifications -->
+      <div class="nav-item dropdown">
+        <a class="nav-link position-relative text-white"
+           href="#"
+           id="notifMenu"
+           role="button"
+           data-bs-toggle="dropdown"
+           aria-expanded="false"
+           title="Notifications">
+          <i class="bi bi-bell fs-5"></i>
+
+          <!-- badge (static now) -->
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+            3
+            <span class="visually-hidden">unread notifications</span>
+          </span>
+        </a>
+
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="notifMenu">
+          <li class="dropdown-header">Notifications</li>
+          <li><a class="dropdown-item" href="#"><i class="bi bi-info-circle me-2"></i>3 new contact messages</a></li>
+          <li><a class="dropdown-item" href="#"><i class="bi bi-receipt me-2"></i>2 invoices are due</a></li>
+          <li><a class="dropdown-item" href="#"><i class="bi bi-file-earmark-medical me-2"></i>1 report uploaded</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item text-primary" href="#">View all</a></li>
+        </ul>
+      </div>
+
+      <!-- ✅ Profile dropdown -->
+      <div class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 text-white"
+           href="#"
+           id="adminMenu"
+           role="button"
+           data-bs-toggle="dropdown"
+           aria-expanded="false">
+
+          {% if admin_emp and admin_emp.photo %}
+            <img src="{{ admin_emp.photo.url }}" class="nav-avatar" alt="avatar">
+          {% else %}
+            <img src="{% static 'img/avatar.jpeg' %}" class="nav-avatar" alt="avatar">
+          {% endif %}
+
+          <span class="d-none d-md-inline">
+            {{ request.session.user_name|default:"Admin" }}
+          </span>
+        </a>
+
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminMenu">
+          <li class="dropdown-header">
+            <div class="fw-semibold">{{ request.session.user_name|default:"Admin" }}</div>
+            <small class="text-muted">Administrator</small>
+          </li>
+          <li><hr class="dropdown-divider"></li>
+
+          <li>
+            <a class="dropdown-item" href="{% url 'admin_profile_overview' %}">
+              <i class="bi bi-person-lines-fill me-2"></i> Profile
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="{% url 'admin_profile_password' %}">
+              <i class="bi bi-key me-2"></i> Change Password
+            </a>
+          </li>
+
+          <li><hr class="dropdown-divider"></li>
+          <li>
+            <a class="dropdown-item text-danger" href="{% url 'logout' %}">
+              <i class="bi bi-box-arrow-right me-2"></i> Logout
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+<div class="offcanvas offcanvas-start d-lg-none" tabindex="-1" id="adminSidebarOffcanvas">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Admin Menu</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+
+  <div class="offcanvas-body p-0">
+    <!-- ✅ এখানে তোমার existing sidebar menu paste করো -->
+    <div class="list-group list-group-flush">
+      <a class="list-group-item list-group-item-action" href="{% url 'admin_dashboard' %}">
+        <i class="bi bi-speedometer2 me-2"></i> Dashboard
+      </a>
+      <a class="list-group-item list-group-item-action" href="{% url 'admin_patient_list' %}">
+        <i class="bi bi-people me-2"></i> Patient List
+      </a>
+      <a class="list-group-item list-group-item-action text-danger" href="{% url 'logout' %}">
+        <i class="bi bi-box-arrow-right me-2"></i> Logout
+      </a>
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- ✅ Mobile Search Collapse -->
+<div class="collapse d-lg-none px-3 pt-2" id="mobileTopSearch" style="margin-top:56px;">
+  <form method="get" action="#">
+    <div class="input-group input-group-sm">
+      <span class="input-group-text bg-white">
+        <i class="bi bi-search"></i>
+      </span>
+      <input type="text" name="q" class="form-control"
+             placeholder="Search patients / invoices / doctors..." />
+      <button class="btn btn-light" type="submit">Search</button>
+    </div>
+  </form>
+</div>
+    <div class="d-flex"></div>
+
+  <!-- Sidebar -->
+   <!-- ✅ Mobile overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-title">🛠️ Admin Panel</div>
+
+  <a class="side-link {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}"
+     href="{% url 'admin_dashboard' %}">
+    <i class="bi bi-speedometer2"></i> <span>Dashboard</span>
+  </a>
+
+  <!-- ✅ Patient -->
+  <button class="side-btn" type="button" data-bs-toggle="collapse" data-bs-target="#patientMenu"
+          aria-expanded="{% if request.resolver_match.url_name in 'admin_add_patient admin_patient_list' %}true{% else %}false{% endif %}">
+    <span><i class="bi bi-people me-2"></i> Patient</span>
+    <span class="text-muted">▾</span>
+  </button>
+  <div class="collapse {% if request.resolver_match.url_name in 'admin_add_patient admin_patient_list' %}show{% endif %}" id="patientMenu">
+    <div class="submenu">
+      <a class="side-link {% if request.resolver_match.url_name == 'admin_add_patient' %}active{% endif %}"
+         href="{% url 'admin_add_patient' %}">
+        <i class="bi bi-person-plus"></i> <span>Add Patient</span>
+      </a>
+      <a class="side-link {% if request.resolver_match.url_name == 'admin_patient_list' %}active{% endif %}"
+         href="{% url 'admin_patient_list' %}">
+        <i class="bi bi-list-ul"></i> <span>Patient List</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ✅ Diagnosis -->
+  <button class="side-btn" type="button" data-bs-toggle="collapse" data-bs-target="#diagnosisMenu"
+          aria-expanded="{% if request.resolver_match.url_name in 'add_lab_test lab_test_list add_test_category test_category_list add_lab_instrument lab_instrument_list' %}true{% else %}false{% endif %}">
+    <span><i class="bi bi-clipboard2-pulse me-2"></i> Diagnosis</span>
+    <span class="text-muted">▾</span>
+  </button>
+  <div class="collapse {% if request.resolver_match.url_name in 'add_lab_test lab_test_list add_test_category test_category_list add_lab_instrument lab_instrument_list' %}show{% endif %}" id="diagnosisMenu">
+    <div class="submenu">
+      <a class="side-link {% if request.resolver_match.url_name == 'add_lab_test' %}active{% endif %}" href="{% url 'add_lab_test' %}">
+        <i class="bi bi-plus-square"></i> <span>Add Lab Test</span>
+      </a>
+      <a class="side-link {% if request.resolver_match.url_name == 'lab_test_list' %}active{% endif %}" href="{% url 'lab_test_list' %}">
+        <i class="bi bi-list-check"></i> <span>Lab Test List</span>
+      </a>
+      <a class="side-link {% if request.resolver_match.url_name == 'add_test_category' %}active{% endif %}" href="{% url 'add_test_category' %}">
+        <i class="bi bi-tags"></i> <span>Test Category</span>
+      </a>
+      <a class="side-link {% if request.resolver_match.url_name == 'test_category_list' %}active{% endif %}" href="{% url 'test_category_list' %}">
+        <i class="bi bi-list-check"></i> <span>Category List</span>
+      </a>
+      <a class="side-link {% if request.resolver_match.url_name == 'add_lab_instrument' %}active{% endif %}" href="{% url 'add_lab_instrument' %}">
+        <i class="bi bi-tools"></i> <span>Add Instrument</span>
+      </a>
+      <a class="side-link {% if request.resolver_match.url_name == 'lab_instrument_list' %}active{% endif %}" href="{% url 'lab_instrument_list' %}">
+        <i class="bi bi-gear-wide-connected"></i> <span>Instrument List</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ✅ Doctor -->
+  <button class="side-btn" type="button" data-bs-toggle="collapse" data-bs-target="#doctorMenu"
+          aria-expanded="{% if request.resolver_match.url_name in 'admin_add_doctor admin_doctor_list' %}true{% else %}false{% endif %}">
+    <span><i class="bi bi-person-badge me-2"></i> Doctor</span>
+    <span class="text-muted">▾</span>
+  </button>
+  <div class="collapse {% if request.resolver_match.url_name in 'admin_add_doctor admin_doctor_list' %}show{% endif %}" id="doctorMenu">
+    <div class="submenu">
+      <a class="side-link {% if request.resolver_match.url_name == 'admin_add_doctor' %}active{% endif %}" href="{% url 'admin_add_doctor' %}">
+        <i class="bi bi-person-plus"></i> <span>Add Doctor</span>
+      </a>
+      <a class="side-link {% if request.resolver_match.url_name == 'admin_doctor_list' %}active{% endif %}" href="{% url 'admin_doctor_list' %}">
+        <i class="bi bi-list-ul"></i> <span>Doctor List</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ✅ Billing -->
+  <button class="side-btn" type="button" data-bs-toggle="collapse" data-bs-target="#billingMenu"
+          aria-expanded="{% if request.resolver_match.url_name in 'admin_add_invoice_with_booking admin_booking_list admin_invoice_list' %}true{% else %}false{% endif %}">
+    <span><i class="bi bi-receipt me-2"></i> Billing</span>
+    <span class="text-muted">▾</span>
+  </button>
+  <div class="collapse {% if request.resolver_match.url_name in 'admin_add_invoice_with_booking admin_booking_list admin_invoice_list' %}show{% endif %}" id="billingMenu">
+    <div class="submenu">
+      <a class="side-link {% if request.resolver_match.url_name == 'admin_invoice_list' %}active{% endif %}" href="{% url 'admin_invoice_list' %}">
+        <i class="bi bi-list-ul"></i> <span>Invoice List</span>
+      </a>
+      <a class="side-link {% if request.resolver_match.url_name == 'admin_add_invoice_with_booking' %}active{% endif %}" href="{% url 'admin_add_invoice' %}">
+        <i class="bi bi-file-earmark-plus"></i> <span>Add Invoice</span>
+      </a>
+      <a class="side-link {% if request.resolver_match.url_name == 'admin_booking_list' %}active{% endif %}" href="{% url 'admin_booking_list' %}">
+        <i class="bi bi-card-checklist"></i> <span>Booking List</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ✅ Lab Report -->
+  <a class="side-link {% if request.resolver_match.url_name == 'admin_lab_report_list' %}active{% endif %}"
+     href="{% url 'admin_lab_report_list' %}">
+    <i class="bi bi-file-earmark-medical"></i> <span>Lab Report</span>
+  </a>
+
+  <!-- ✅ Employee -->
+  <button class="side-btn" type="button" data-bs-toggle="collapse" data-bs-target="#employeeMenu"
+          aria-expanded="{% if request.resolver_match.url_name in 'admin_add_employee admin_employee_list admin_department_manage admin_designation_manage role' %}true{% else %}false{% endif %}">
+    <span><i class="bi bi-person-workspace me-2"></i> Employee</span>
+    <span class="text-muted">▾</span>
+  </button>
+  <div class="collapse {% if request.resolver_match.url_name in 'admin_add_employee admin_employee_list admin_department_manage admin_designation_manage role' %}show{% endif %}" id="employeeMenu">
+    <div class="submenu">
+      <a class="side-link {% if request.resolver_match.url_name == 'admin_add_employee' %}active{% endif %}" href="{% url 'admin_add_employee' %}">
+        <i class="bi bi-person-plus"></i> <span>Add Employee</span>
+      </a>
+      <a class="side-link {% if request.resolver_match.url_name == 'admin_employee_list' %}active{% endif %}" href="{% url 'admin_employee_list' %}">
+        <i class="bi bi-list-ul"></i> <span>Employee List</span>
+      </a>
+      <a class="side-link {% if request.resolver_match.url_name == 'admin_department_manage' %}active{% endif %}" href="{% url 'admin_department_manage' %}">
+        <i class="bi bi-diagram-3"></i> <span>Department</span>
+      </a>
+      <a class="side-link {% if request.resolver_match.url_name == 'admin_designation_manage' %}active{% endif %}" href="{% url 'admin_designation_manage' %}">
+        <i class="bi bi-briefcase"></i> <span>Designation</span>
+      </a>
+      
+    </div>
+  </div>
+
+  <!-- ✅ Office Accounting -->
+  <a class="side-link {% if request.resolver_match.url_name == 'income_report' %}active{% endif %}"
+     href="{% url 'income_report' %}">
+    <i class="bi bi-cash-coin"></i> <span>Office Accounting</span>
+  </a>
+
+  <!-- ✅ Profile -->
+  <a class="side-link {% if request.resolver_match.url_name in 'admin_profile_overview admin_profile_password' %}active{% endif %}"
+     href="{% url 'admin_profile_overview' %}">
+    <i class="bi bi-person-circle"></i> <span>Profile</span>
+  </a>
+
+  <a class="side-link {% if request.resolver_match.url_name in 'admin_settings' %}active{% endif %}"
+  href="{% url 'admin_settings' %}">
+  <i class="bi bi-gear me-2"></i><span>Settings</span>
+</a>
+  
+
+  <a class="side-link text-danger" href="{% url 'logout' %}" style="background:rgba(255,255,255,.25);">
+    <i class="bi bi-box-arrow-right"></i> <span>Logout</span>
+  </a>
+
+</div>
+
+
+
+
+
+
+<div class="content">
+      {% block content %}
+      {% endblock %}
+  </div>
+
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+  (function () {
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("sidebarOverlay");
+    const toggle = document.getElementById("sidebarToggle");
+
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        sidebar.classList.toggle("show");
+        overlay.classList.toggle("show");
+      });
+    }
+
+    if (overlay) {
+      overlay.addEventListener("click", function () {
+        sidebar.classList.remove("show");
+        overlay.classList.remove("show");
+      });
+    }
+  })();
+
+  window.addEventListener("scroll", function () {
+    const nav = document.querySelector(".navbar");
+    if (!nav) return;
+    if (window.scrollY > 8) nav.classList.add("scrolled");
+    else nav.classList.remove("scrolled");
+  });
+</script>
+
+<!-- jQuery (needed for DataTables) -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- DataTables JS -->
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+</body>
+</html>

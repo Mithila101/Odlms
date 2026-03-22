@@ -1,0 +1,31 @@
+{% extends "core/base_patient.html" %}
+{% block title %}Edit Profile{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-light fw-semibold">Edit Profile</div>
+    <div class="card-body">
+      <form method="post" enctype="multipart/form-data" class="row g-3">
+        {% csrf_token %}
+        <div class="col-md-6">{{ form.ptName.label_tag }}{{ form.ptName }}</div>
+        <div class="col-md-6">{{ form.ptMobile.label_tag }}{{ form.ptMobile }}</div>
+        <div class="col-md-6">{{ form.ptEmail.label_tag }}{{ form.ptEmail }}</div>
+        <div class="col-md-6">{{ form.ptAge.label_tag }}{{ form.ptAge }}</div>
+        <div class="col-md-4">{{ form.ptGender.label_tag }}{{ form.ptGender }}</div>
+        <div class="col-md-4">{{ form.ptMaritalStatus.label_tag }}{{ form.ptMaritalStatus }}</div>
+        <div class="col-md-4">{{ form.ptBloodGroup.label_tag }}{{ form.ptBloodGroup }}</div>
+        <div class="col-12">
+          {{ form.ptPhoto.label_tag }}{{ form.ptPhoto }}
+          {% if pt.ptPhoto %}
+            <div class="mt-2"><img src="{{ pt.ptPhoto.url }}" style="height:70px;border-radius:8px;"></div>
+          {% endif %}
+        </div>
+        <div class="col-12 d-flex gap-2">
+          <button class="btn btn-primary">Save</button>
+          <a href="{% url 'patient_profile_overview' %}" class="btn btn-secondary">Back</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

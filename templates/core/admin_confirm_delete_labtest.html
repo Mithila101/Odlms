@@ -1,0 +1,14 @@
+{% extends "core/base_admin.html" %}
+{% block content %}
+<div class="container mt-4">
+  <div class="alert alert-warning">
+    <h5>Confirm Delete</h5>
+    <p>Are you sure you want to delete test: <strong>{{ test.ltName }}</strong> ?</p>
+    <form method="post">
+      {% csrf_token %}
+      <a href="{% url 'admin_labtest_list' %}" class="btn btn-secondary">Cancel</a>
+      <button type="submit" class="btn btn-danger">Yes, delete</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

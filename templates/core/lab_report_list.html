@@ -1,0 +1,215 @@
+{% extends "core/base_admin.html" %}
+{% block title %}Lab Reports{% endblock %}
+
+{% block content %}
+<style>
+  /* Sticky filter bar */
+  .filter-bar{
+    position: sticky; top: 64px; z-index: 5;
+    background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 12px;
+  }
+  /* Table -> cards on small screens */
+  @media (max-width: 768px){
+    .table-responsive table thead{ display: none; }
+    .table-responsive table tbody tr{
+      display:block; margin-bottom:12px; border:1px solid #e5e7eb; border-radius:12px; padding:12px; background:#fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,.03);
+    }
+    .table-responsive table tbody tr td{
+      display:flex; justify-content:space-between; gap:12px; border:none !important; padding:8px 0 !important;
+    }
+    .td-label{ font-weight:600; color:#6b7280; }
+    .actions-cell{ justify-content:flex-start !important; }
+  }
+  .badge-pill{ border-radius: 999px; padding:.35rem .65rem; font-weight:600; }
+</style>
+
+<div class="container py-4">
+
+  <!-- Header -->
+  <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+    <h2 class="m-0">🧪 Lab Reports</h2>
+    <span class="text-muted small">Total: <strong>{{ total }}</strong></span>
+  </div>
+
+  <!-- Filters -->
+  <div class="filter-bar p-3 mb-3">
+    <div class="d-flex align-items-center justify-content-between">
+      <h6 class="m-0">Filters</h6>
+      <button class="btn btn-sm btn-outline-secondary d-md-none" type="button"
+              data-bs-toggle="collapse" data-bs-target="#filterBody" aria-expanded="false">
+        Toggle
+      </button>
+    </div>
+    <div class="collapse d-md-block mt-3" id="filterBody">
+      <form method="get" class="row g-2 align-items-end">
+        <div class="col-12 col-md-5">
+          <label class="form-label mb-0 small">Search</label>
+          <input type="text" name="q" class="form-control"
+                 placeholder="Booking / patient / test / uploader"
+                 value="{{ q|default_if_none:'' }}">
+        </div>
+
+        <div class="col-6 col-md-3">
+          <label class="form-label mb-0 small">Status</label>
+          <select name="status" class="form-select">
+            <option value="">All</option>
+            <option value="PENDING"     {% if status == "PENDING" %}selected{% endif %}>Pending</option>
+            <option value="IN_PROGRESS" {% if status == "IN_PROGRESS" %}selected{% endif %}>In progress</option>
+            <option value="COMPLETED"   {% if status == "COMPLETED" %}selected{% endif %}>Completed</option>
+            <option value="DELIVERED"   {% if status == "DELIVERED" %}selected{% endif %}>Delivered</option>
+            <option value="REJECTED"    {% if status == "REJECTED" %}selected{% endif %}>Rejected</option>
+          </select>
+        </div>
+
+        <div class="col-6 col-md-2">
+          <label class="form-label mb-0 small">Page size</label>
+          <select name="page_size" class="form-select">
+            {% for n in page_sizes %}
+              <option value="{{ n }}" {% if page_size|stringformat:"s" == n|stringformat:"s" %}selected{% endif %}>{{ n }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-12 col-md-2">
+          <button class="btn btn-primary w-100"><i class="bi bi-funnel"></i> Apply</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Range info -->
+  <p class="text-muted mb-2">
+    Showing <strong>{{ page_obj.start_index }}</strong>–<strong>{{ page_obj.end_index }}</strong> of <strong>{{ total }}</strong>
+  </p>
+
+  <!-- Table / Cards -->
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>Booking</th>
+          <th>Patient</th>
+          <th>Doctor</th>
+          <th>Status</th>
+          <th>Uploaded by</th>
+          <th>Created</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in reports %}
+        <tr>
+          <td data-label="#" class="text-muted">
+            {{ forloop.counter0|add:page_obj.start_index }}
+          </td>
+
+          <td data-label="Booking">
+            <span class="badge bg-light text-dark">#{{ r.booking.id }}</span>
+          </td>
+
+          <td data-label="Patient">
+            {{ r.booking.patient.ptName }}
+          </td>
+
+          <td data-label="Doctor">
+            {% if r.booking.doctor %}{{ r.booking.doctor.drName }}{% else %}-{% endif %}
+          </td>
+
+          <td data-label="Status">
+            {% if r.status == "PENDING" %}
+              <span class="badge badge-pill bg-warning text-dark">Pending</span>
+            {% elif r.status == "IN_PROGRESS" %}
+              <span class="badge badge-pill bg-info text-dark">In progress</span>
+            {% elif r.status == "COMPLETED" %}
+              <span class="badge badge-pill bg-success">Completed</span>
+            {% elif r.status == "DELIVERED" %}
+              <span class="badge badge-pill bg-primary">Delivered</span>
+            {% elif r.status == "REJECTED" %}
+              <span class="badge badge-pill bg-danger">Rejected</span>
+            {% else %}
+              <span class="badge badge-pill bg-secondary">{{ r.status }}</span>
+            {% endif %}
+          </td>
+
+          <td data-label="Uploaded by">
+            {% if r.uploaded_by %}{{ r.uploaded_by.empName }}{% else %}-{% endif %}
+          </td>
+
+          <td data-label="Created">
+            {{ r.created_at|date:"Y-m-d H:i" }}
+          </td>
+
+          <td class="text-end actions-cell" data-label="Actions">
+            <div class="dropdown">
+              <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                Actions
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                {% if r.report_file %}
+                <li>
+                  <a class="dropdown-item" href="{% url 'admin_lab_report_view' r.id %}" target="_blank">
+                    <i class="bi bi-eye"></i> View
+                  </a>
+                </li>
+                
+                <li><hr class="dropdown-divider"></li>
+                {% endif %}
+                <li>
+                  <a class="dropdown-item" href="{% url 'admin_lab_report_edit' r.id %}">
+                    <i class="bi bi-pencil-square"></i> Edit
+                  </a>
+                </li>
+                  
+                <li>
+                  <form method="post" action="{% url 'admin_lab_report_delete' r.id %}"
+                        onsubmit="return confirm('Delete this report permanently?');">
+                    {% csrf_token %}
+                    <button class="dropdown-item text-danger">
+                      <i class="bi bi-trash"></i> Delete
+                    </button>
+                  </form>
+                </li>
+              </ul>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="8" class="text-center py-4 text-muted">No reports found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if page_obj.paginator.num_pages > 1 %}
+  <nav aria-label="pagination" class="mt-3">
+    <ul class="pagination justify-content-center">
+      {% if page_obj.has_previous %}
+      <li class="page-item">
+        <a class="page-link"
+           href="?q={{ q }}&status={{ status }}&page_size={{ page_size }}&page={{ page_obj.previous_page_number }}">« Prev</a>
+      </li>
+      {% else %}
+      <li class="page-item disabled"><span class="page-link">« Prev</span></li>
+      {% endif %}
+
+      <li class="page-item disabled">
+        <span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+      </li>
+
+      {% if page_obj.has_next %}
+      <li class="page-item">
+        <a class="page-link"
+           href="?q={{ q }}&status={{ status }}&page_size={{ page_size }}&page={{ page_obj.next_page_number }}">Next »</a>
+      </li>
+      {% else %}
+      <li class="page-item disabled"><span class="page-link">Next »</span></li>
+      {% endif %}
+    </ul>
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}

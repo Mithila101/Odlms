@@ -1,0 +1,14 @@
+{% extends "core/base_receptionist.html" %}
+{% block title %}Delete Contact{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="alert alert-warning">
+    Delete message from <b>{{ obj.name }}</b> with subject <b>{{ obj.subject }}</b>?
+  </div>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger">Yes, delete</button>
+    <a href="{% url 'contact_inbox' %}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "core/base_receptionist.html" %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block content %}
+<div class="container mt-3">
+  <h3 class="mb-3">Register Patient</h3>
+
+  {% if messages %}
+    {% for m in messages %}
+      <div class="alert alert-{{ m.tags }}">{{ m }}</div>
+    {% endfor %}
+  {% endif %}
+
+  <!-- non-field errors দেখাও -->
+  {% if form.non_field_errors %}
+    <div class="alert alert-danger">
+      {{ form.non_field_errors }}
+    </div>
+  {% endif %}
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Full Name</label>
+        {{ form.ptName|add_class:"form-control" }}
+        <div class="text-danger small">{{ form.ptName.errors }}</div>
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">Gender</label>
+        {{ form.ptGender|add_class:"form-select" }}
+        <div class="text-danger small">{{ form.ptGender.errors }}</div>
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">Date of Birth</label>
+        {{ form.ptBirthday|add_class:"form-control"|attr:"type:date" }}
+        <div class="text-danger small">{{ form.ptBirthday.errors }}</div>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Phone</label>
+        {{ form.ptMobile|add_class:"form-control"|attr:"placeholder:+8801XXXXXXXXX" }}
+        <div class="text-danger small">{{ form.ptMobile.errors }}</div>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Email</label>
+        {{ form.ptEmail|add_class:"form-control" }}
+        <div class="text-danger small">{{ form.ptEmail.errors }}</div>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Blood Group</label>
+        {{ form.ptBloodGroup|add_class:"form-select" }}
+        <div class="text-danger small">{{ form.ptBloodGroup.errors }}</div>
+      </div>
+
+
+    <div class="col-md-6">
+  <label class="form-label">Password</label>
+  {{ form.password|add_class:"form-control" }}
+  <div class="text-danger small">{{ form.password.errors }}</div>
+</div>
+
+<div class="col-md-6">
+  <label class="form-label">Confirm Password</label>
+  {{ form.confirm_password|add_class:"form-control" }}
+  <div class="text-danger small">{{ form.confirm_password.errors }}</div>
+</div>
+
+
+
+      <div class="col-12 d-flex gap-2">
+        <button class="btn btn-primary">Save</button>
+        <a class="btn btn-outline-secondary" href="{% url 'receptionist_dashboard' %}">Cancel</a>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

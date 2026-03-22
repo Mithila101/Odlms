@@ -1,0 +1,78 @@
+{% extends "core/base_admin.html" %}
+
+{% block content %}
+
+
+<form method="POST">
+  {% csrf_token %}
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label>Name</label>
+      <input type="text" name="ptName" class="form-control" value="{{ patient.ptName }}" required>
+    </div>
+    <div class="col-md-6 mb-3">
+      <label>Mobile</label>
+      <input type="text" name="ptMobile" class="form-control" value="{{ patient.ptMobile }}" required>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label>Email</label>
+      <input type="email" name="ptEmail" class="form-control" value="{{ patient.ptEmail }}">
+    </div>
+    <div class="col-md-6 mb-3">
+      <label>Age</label>
+      <input type="number" name="ptAge" class="form-control" value="{{ patient.ptAge }}" required>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label>Gender</label>
+      <select name="ptGender" class="form-select">
+        <option {% if patient.ptGender == "Male" %}selected{% endif %}>Male</option>
+        <option {% if patient.ptGender == "Female" %}selected{% endif %}>Female</option>
+        <option {% if patient.ptGender == "Other" %}selected{% endif %}>Other</option>
+      </select>
+    </div>
+    <div class="col-md-6 mb-3">
+      <label>Marital Status</label>
+      <select name="ptMaritalStatus" class="form-select">
+        <option {% if patient.ptMaritalStatus == "Single" %}selected{% endif %}>Single</option>
+        <option {% if patient.ptMaritalStatus == "Married" %}selected{% endif %}>Married</option>
+        <option {% if patient.ptMaritalStatus == "Divorced" %}selected{% endif %}>Divorced</option>
+        <option {% if patient.ptMaritalStatus == "Widowed" %}selected{% endif %}>Widowed</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label>Blood Group</label>
+      <select name="ptBloodGroup" class="form-select">
+        <option {% if patient.ptBloodGroup == "A+" %}selected{% endif %}>A+</option>
+        <option {% if patient.ptBloodGroup == "A-" %}selected{% endif %}>A-</option>
+        <option {% if patient.ptBloodGroup == "B+" %}selected{% endif %}>B+</option>
+        <option {% if patient.ptBloodGroup == "B-" %}selected{% endif %}>B-</option>
+        <option {% if patient.ptBloodGroup == "AB+" %}selected{% endif %}>AB+</option>
+        <option {% if patient.ptBloodGroup == "AB-" %}selected{% endif %}>AB-</option>
+        <option {% if patient.ptBloodGroup == "O+" %}selected{% endif %}>O+</option>
+        <option {% if patient.ptBloodGroup == "O-" %}selected{% endif %}>O-</option>
+      </select>
+    </div>
+    <div class="col-md-6 mb-3">
+      <label>Password (leave blank to keep old)</label>
+      <input type="password" name="password" class="form-control">
+    </div>
+  </div>
+
+       <a href="{% url 'admin_patient_list' %}" class="btn btn-outline-secondary px-4">
+            <i class="bi bi-arrow-left me-1"></i> Back
+          </a>
+
+  <div class="text-end">
+    <button type="submit" class="btn btn-success">Update Patient</button>
+  </div>
+</form>
+{% endblock %}

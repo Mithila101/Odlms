@@ -1,0 +1,36 @@
+{% extends "core/base_receptionist.html" %}
+{% block title %}Contact Message{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <a href="{% url 'contact_inbox' %}" class="btn btn-sm btn-outline-secondary mb-3">← Back to Inbox</a>
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h5 class="mb-2">{{ obj.subject }}</h5>
+      <div class="text-muted small mb-3">
+        From {{ obj.name }}
+        {% if obj.email %} • {{ obj.email }}{% endif %}
+        {% if obj.phone %} • {{ obj.phone }}{% endif %}
+        • {{ obj.created_at|date:"Y-m-d H:i" }}
+      </div>
+      <p>{{ obj.message|linebreaks }}</p>
+      <hr>
+      <form method="post" class="row g-3">
+        {% csrf_token %}
+        <div class="col-md-3">
+          <label class="form-label">Status</label>
+          {{ form.status }}
+        </div>
+        <div class="col-12">
+          <label class="form-label">Internal Note / Reply</label>
+          {{ form.internal_note }}
+        </div>
+        <div class="col-12 d-flex gap-2">
+          <button class="btn btn-primary">Save</button>
+          <a href="{% url 'contact_delete' obj.id %}" class="btn btn-outline-danger"
+             onclick="return confirm('Delete this message?')">Delete</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

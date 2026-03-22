@@ -1,0 +1,114 @@
+{% extends "core/base_labtechnician.html" %}
+{% load static %}
+
+{% block title %}Lab Technician Profile{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">🧪 Lab Technician Profile</h3>
+    <a href="{% url 'labtech_dashboard' %}" class="btn btn-outline-secondary">← Back</a>
+  </div>
+
+  {% for m in messages %}
+    <div class="alert alert-{{ m.tags }} mb-2">{{ m }}</div>
+  {% endfor %}
+
+  <div class="row g-3">
+    <!-- Left: Profile Card -->
+    <div class="col-md-4">
+      <div class="card shadow-sm text-center border-0">
+        <div class="card-body">
+          {% if labtech.photo %}
+            <img src="{{ labtech.photo.url }}" class="rounded-circle mb-2"
+                 width="110" height="110" style="object-fit:cover" alt="avatar">
+          {% else %}
+            <img src="{% static 'img/avatar.jpeg' %}" class="rounded-circle mb-2"
+                 width="110" height="110" style="object-fit:cover" alt="avatar">
+          {% endif %}
+
+          <h5 class="mb-0">{{ labtech.empName }}</h5>
+          <small class="text-muted">Lab Technician</small>
+
+          <hr>
+          <p class="mb-1"><strong>UID:</strong> {{ labtech.empUID }}</p>
+          <p class="mb-1"><strong>Mobile:</strong> {{ labtech.empMobile }}</p>
+          <p class="mb-1"><strong>Email:</strong> {{ labtech.empEmail }}</p>
+
+          <a href="{% url 'labtech_change_password' %}" class="btn btn-outline-primary w-100 mt-3">
+            🔐 Change Password
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Edit Form -->
+    <div class="col-md-8">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-white">
+          <h5 class="mb-0">Edit Profile</h5>
+        </div>
+        <div class="card-body">
+          <form method="post" enctype="multipart/form-data" class="row g-3">
+            {% csrf_token %}
+
+            <div class="col-md-6">
+              <label class="form-label">Full Name</label>
+              {{ form.empName }}
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Mobile</label>
+              {{ form.empMobile }}
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              {{ form.empEmail }}
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Gender</label>
+              {{ form.gender }}
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Profile Photo</label>
+              {{ form.photo }}
+              {% if labtech.photo %}
+                <small class="text-muted d-block mt-1">Current: {{ labtech.photo.name }}</small>
+              {% endif %}
+            </div>
+
+            {% if form.errors %}
+              <div class="col-12">
+                <div class="alert alert-danger">
+                  <ul class="mb-0">
+                    {% for f in form %}
+                      {% for e in f.errors %}
+                        <li><strong>{{ f.label }}:</strong> {{ e }}</li>
+                      {% endfor %}
+                    {% endfor %}
+                    {% for e in form.non_field_errors %}
+                      <li>{{ e }}</li>
+                    {% endfor %}
+                  </ul>
+                </div>
+              </div>
+            {% endif %}
+
+            <div class="col-12">
+              <button class="btn btn-success">
+                <i class="bi bi-check2-circle me-1"></i> Save Changes
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

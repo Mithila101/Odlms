@@ -1,0 +1,94 @@
+{% extends "core/base_admin.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+  <!-- Cards row 1 -->
+  <div class="row g-3 mb-3">
+    <div class="col-md-3">
+      <div class="card shadow-sm h-100">
+        <div class="card-body text-center">
+          <div class="fs-1 text-primary fw-bold">{{ total_employees }}</div>
+          <div class="text-muted">Total Employee</div>
+          <a href="{% url 'admin_employee_list' %}" class="btn btn-sm btn-primary mt-2">View Detail</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm h-100">
+        <div class="card-body text-center">
+          <div class="fs-1 text-danger fw-bold">{{ total_doctors }}</div>
+          <div class="text-muted">Total doctor</div>
+          <a href="{% url 'admin_doctor_list' %}" class="btn btn-sm btn-danger mt-2">View Detail</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm h-100">
+        <div class="card-body text-center">
+          <div class="fs-1 text-success fw-bold">{{ total_patients }}</div>
+          <div class="text-muted">Total Patient</div>
+          <a href="{% url 'admin_patient_list' %}" class="btn btn-sm btn-success mt-2">View Detail</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm h-100">
+        <div class="card-body text-center">
+          <div class="fs-1 text-warning fw-bold">{{ total_reports }}</div>
+          <div class="text-muted">Total Report</div>
+          <a href="{% url 'admin_lab_report_list' %}" class="btn btn-sm btn-warning mt-2">View Detail</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cards row 2 -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="card shadow-sm h-100">
+        <div class="card-body text-center">
+          <div class="fs-1 text-info fw-bold">{{ pending_reports }}</div>
+          <div class="text-muted">Pending report</div>
+          <a href="{% url 'admin_lab_report_list' %}?status=PENDING" class="btn btn-sm btn-info mt-2">View Detail</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm h-100">
+        <div class="card-body text-center">
+          <div class="fs-3 text-danger fw-bold">{{ total_paid }}</div>
+          <div class="text-muted">Total Paid</div>
+          <a href="{% url 'admin_invoice_list' %}" class="btn btn-sm btn-success mt-2">View Detail</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm h-100">
+        <div class="card-body text-center">
+          <div class="fs-3 text-success fw-bold">{{ total_due }}</div>
+          <div class="text-muted">Total Due</div>
+          <a href="{% url 'admin_invoice_list' %}?status=DUE" class="btn btn-sm btn-danger mt-2">View Detail</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm h-100">
+        <div class="card-body text-center">
+          <div class="fs-1 text-warning fw-bold">{{ total_invoices }}</div>
+          <div class="text-muted">Total invoice</div>
+          <a href="{% url 'admin_invoice_list' %}" class="btn btn-sm btn-warning mt-2">View Detail</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+{% endblock %}

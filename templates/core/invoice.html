@@ -1,0 +1,28 @@
+{% extends "core/base_patient.html" %}
+{% block title %}Invoice{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h3>Invoice {{ invoice.invoice_number }}</h3>
+  <hr>
+  <p><strong>Patient:</strong> {{ invoice.patient_name }}</p>
+  <p><strong>Mobile:</strong> {{ invoice.patient_mobile }}</p>
+  <p><strong>Email:</strong> {{ invoice.patient_email }}</p>
+  <p><strong>Date:</strong> {{ invoice.created_at|date:"Y-m-d H:i" }}</p>
+  <hr>
+  <h5>Tests:</h5>
+  <ul>
+    {% for t in booking.tests.all %}
+      <li>{{ t.ltName }} - {{ t.ltPtCost }} BDT</li>
+    {% endfor %}
+  </ul>
+  <hr>
+  <p><strong>Total:</strong> {{ invoice.total_amount }}</p>
+  <p><strong>Paid:</strong> {{ invoice.paid_amount }}</p>
+  <p><strong>Due:</strong> {{ invoice.due_amount }}</p>
+  <p><strong>Status:</strong> {{ invoice.payment_status }}</p>
+
+  {% if invoice.due_amount > 0 %}
+    <a href="{% url 'make_payment' booking.id %}" class="btn btn-primary mt-2">Make Payment</a>
+  {% endif %}
+</div>
+{% endblock %}

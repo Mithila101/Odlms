@@ -1,0 +1,18 @@
+{% extends "core/base_labtechnician.html" %}
+{% block title %}Delete Report{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width: 680px;">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h4>Delete Report #{{ report.id }}?</h4>
+      <p>This action cannot be undone.</p>
+      <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-danger">Delete</button>
+        <a class="btn btn-outline-secondary" href="{% url 'tech_report_list' %}">Cancel</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

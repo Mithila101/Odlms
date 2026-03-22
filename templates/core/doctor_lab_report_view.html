@@ -1,0 +1,89 @@
+{# templates/core/doctor_lab_report_view.html #}
+{% extends "core/base_doctor.html" %}
+{% block title %}Report Details{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <a href="{% url 'doctor_completed_tests' %}" class="btn btn-sm btn-outline-secondary">← Back</a>
+    <div>
+      {% if report.status == "PENDING" %}
+        <span class="badge bg-warning text-dark">Pending</span>
+      {% elif report.status == "IN_PROGRESS" %}
+        <span class="badge bg-info text-dark">In progress</span>
+      {% elif report.status == "COMPLETED" %}
+        <span class="badge bg-success">Completed</span>
+      {% elif report.status == "DELIVERED" %}
+        <span class="badge bg-primary">Delivered</span>
+      {% else %}
+        <span class="badge bg-light text-dark">{{ report.status }}</span>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-8">
+      <div class="card shadow-sm mb-3">
+        <div class="card-body">
+          <h4 class="mb-2">🧾 Report #{{ report.id }}</h4>
+          <p class="mb-1"><b>Patient:</b> {{ report.booking.patient.ptName }}</p>
+          <p class="mb-1"><b>Doctor:</b> {{ report.booking.doctor.drName }}</p>
+          <p class="mb-1"><b>Created:</b> {{ report.created_at|date:"Y-m-d H:i" }}</p>
+          <p class="mb-3"><b>Last Update:</b> {{ report.updated_at|date:"Y-m-d H:i" }}</p>
+
+          {% if report.result_note %}
+            <hr>
+            <h6 class="mb-2">Result Note</h6>
+            <div class="border rounded p-2 bg-light">{{ report.result_note|linebreaks }}</div>
+          {% endif %}
+
+          <div class="mt-3">
+            {% if report.report_file %}
+              <a class="btn btn-primary" href="{{ report.report_file.url }}" target="_blank">📄 Open Report File</a>
+            {% else %}
+              <span class="text-muted">No report file uploaded.</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      {% if not report.doctor_signed_at %}
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="mb-3">Approve & Sign</h5>
+          <form method="post" action="{% url 'doctor_report_sign' report.id %}">
+            {% csrf_token %}
+            <label class="form-label">Doctor Note (optional)</label>
+            <textarea name="note" rows="3" class="form-control" placeholder="Add any notes for approval..."></textarea>
+            <div class="d-flex gap-2 mt-3">
+              <button type="submit" class="btn btn-success">✅ Approve & Sign</button>
+              <a href="{% url 'doctor_completed_tests' %}" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="mb-3">Signature Summary</h5>
+
+          {% if report.doctor_signed_at %}
+            <p class="mb-2"><b>Signed By:</b> {{ report.doctor_signed_by.drName }}</p>
+            <p class="mb-2"><b>Signed At:</b> {{ report.doctor_signed_at|date:"Y-m-d H:i" }}</p>
+            {% if report.doctor_note %}
+              <hr>
+              <h6 class="mb-2">Doctor's Note</h6>
+              <div class="border rounded p-2 bg-light">{{ report.doctor_note|linebreaks }}</div>
+            {% endif %}
+          {% else %}
+            <p class="text-muted mb-0">Not signed yet.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

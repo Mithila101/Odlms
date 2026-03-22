@@ -1,0 +1,35 @@
+{% extends "core/base_admin.html" %}
+{% block title %}Receive Payment{% endblock %}
+{% block content %}
+<div class="container py-4" style="max-width: 600px;">
+  <h3 class="mb-3">Receive Payment</h3>
+
+  <div class="alert alert-info">
+    <div><strong>Invoice:</strong> {{ inv.invoice_number }}</div>
+    <div><strong>Total:</strong> {{ inv.total_amount }}</div>
+    <div><strong>Paid:</strong> {{ inv.paid_amount }}</div>
+    <div><strong>Due:</strong> {{ inv.due_amount }}</div>
+  </div>
+
+  <form method="post" class="card shadow-sm">
+    {% csrf_token %}
+    <div class="card-body">
+      <div class="mb-3">
+        <label class="form-label">Amount</label>
+        {{ form.amount }}
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Method</label>
+        {{ form.method }}
+      </div>
+      <div class="mb-0">
+        <label class="form-label">Note (optional)</label>
+        {{ form.note }}
+      </div>
+    </div>
+    <div class="card-footer bg-white d-flex justify-content-end">
+      <button class="btn btn-success">Save Payment</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

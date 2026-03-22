@@ -1,0 +1,81 @@
+{% extends "core/base_admin.html" %}
+{% block title %}Income Report{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+    <h2 class="m-0">💰 Income Report</h2>
+
+    <form method="get" class="d-flex align-items-end gap-2 flex-wrap">
+  <select name="period" class="form-select" id="periodSelect">
+    <option value="day"    {% if period == 'day' %}selected{% endif %}>Today</option>
+    <option value="month"  {% if period == 'month' %}selected{% endif %}>This month</option>
+    <option value="year"   {% if period == 'year' %}selected{% endif %}>This year</option>
+    <option value="custom" {% if period == 'custom' %}selected{% endif %}>Custom</option>
+  </select>
+
+  <!-- আগে style-if ছিল; এখন d-none টগল -->
+  <div id="customDates" class="d-flex gap-2 {% if period != 'custom' %}d-none{% endif %}">
+    <div>
+      <label class="form-label mb-1">Start</label>
+      <input type="date" name="start" value="{{ start|date:'Y-m-d' }}" class="form-control">
+    </div>
+    <div>
+      <label class="form-label mb-1">End</label>
+      <input type="date" name="end" value="{{ end|date:'Y-m-d' }}" class="form-control">
+    </div>
+  </div>
+
+  <button class="btn btn-primary">Apply</button>
+</form>
+
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-3">
+      <div class="card shadow-sm border-0 p-3">
+        <div class="text-muted small">Total Billed</div>
+        <div class="fs-3 fw-bold">{{ billed }} ৳</div>
+        <div class="small text-muted">Invoices: {{ invoice_count }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm border-0 p-3">
+        <div class="text-muted small">Total Paid (Payments)</div>
+        <div class="fs-3 fw-bold text-success">{{ paid_received }} ৳</div>
+        <div class="small text-muted">Payments: {{ payment_count }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm border-0 p-3">
+        <div class="text-muted small">Total Paid (Invoices)</div>
+        <div class="fs-3 fw-bold text-success">{{ paid_by_invoice }} ৳</div>
+        <div class="small text-muted">From invoices</div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm border-0 p-3">
+        <div class="text-muted small">Total Due</div>
+        <div class="fs-3 fw-bold text-danger">{{ due }} ৳</div>
+        <div class="small text-muted">Outstanding</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="text-muted mt-3">
+    Period: <strong>{{ start|date:"Y-m-d" }}</strong> → <strong>{{ end|date:"Y-m-d" }}</strong>
+  </p>
+</div>
+
+<script>
+  // dropdown বদলালে custom date box show/hide
+  document.getElementById('periodSelect').addEventListener('change', function () {
+    const box = document.getElementById('customDates');
+    if (this.value === 'custom') box.classList.remove('d-none');
+    else box.classList.add('d-none');
+  });
+</script>
+{% endblock %}

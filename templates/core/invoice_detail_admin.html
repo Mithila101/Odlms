@@ -1,0 +1,49 @@
+{% extends "core/base_admin.html" %}
+{% block title %}Invoice {{ invoice.invoice_number }}{% endblock %}
+{% block content %}
+<div class="container py-4" style="max-width: 900px;">
+  <h3 class="mb-3">Invoice: {{ invoice.invoice_number }}</h3>
+
+  <div class="row g-2 mb-3">
+    <div class="col-md">
+      <div><b>Patient:</b> {{ invoice.patient_name }} ({{ invoice.patient_mobile }})</div>
+      <div><b>Email:</b> {{ invoice.patient_email|default:"-" }}</div>
+      <div><b>Booking:</b> #{{ invoice.booking.id }}</div>
+    </div>
+    <div class="col-md">
+      <div><b>Created:</b> {{ invoice.created_at|date:"Y-m-d H:i" }}</div>
+      <div><b>Status:</b> {{ invoice.payment_status }}</div>
+      <div><b>Approved By:</b> {{ invoice.approved_by.empName|default:"-" }}</div>
+    </div>
+  </div>
+
+  <table class="table table-sm table-bordered">
+    <thead class="table-light"><tr><th>Test</th><th class="text-end">Price</th></tr></thead>
+    <tbody>
+      {% for t in invoice.booking.tests.all %}
+      <tr><td>{{ t.ltName }}</td><td class="text-end">{{ t.ltPtCost }}</td></tr>
+      {% endfor %}
+      <tr class="fw-bold"><td class="text-end">Total</td><td class="text-end">{{ invoice.total_amount }}</td></tr>
+      <tr><td class="text-end">Paid</td><td class="text-end">{{ invoice.paid_amount }}</td></tr>
+      <tr><td class="text-end">Due</td><td class="text-end">{{ invoice.due_amount }}</td></tr>
+    </tbody>
+  </table>
+
+  {% if invoice.payments.all %}
+  <h6 class="mt-4">Payments</h6>
+  <table class="table table-sm table-striped">
+    <thead class="table-light"><tr><th>Date</th><th>Method</th><th>Ref</th><th class="text-end">Amount</th></tr></thead>
+    <tbody>
+      {% for p in invoice.payments.all %}
+      <tr>
+        <td>{{ p.created_at|date:"Y-m-d H:i" }}</td>
+        <td>{{ p.method }}</td>
+        <td>{{ p.reference|default:"-" }}</td>
+        <td class="text-end">{{ p.amount }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "core/base_labtechnician.html" %}
+{% load static %}
+{% block title %}Lab Technician Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+  <div class="row g-4 mt-4">
+    <!-- Pending Tests -->
+    <div class="col-md-4">
+      <a href="{% url 'pending_tests_list' %}" class="text-decoration-none">
+        <div class="card shadow-sm border-0 p-3 h-100">
+          <h6 class="text-muted mb-1">Pending Tests</h6>
+          <h2 class="text-warning mb-0">{{ pending_count }}</h2>
+        </div>
+      </a>
+    </div>
+
+    <!-- Completed Reports -->
+    <div class="col-md-4">
+      <a href="{% url 'tech_report_list' %}" class="text-decoration-none">
+        <div class="card shadow-sm border-0 p-3 h-100">
+          <h6 class="text-muted mb-1">Completed Reports</h6>
+          <h2 class="text-success mb-0">{{ completed_report_count }}</h2>
+        </div>
+      </a>
+    </div>
+
+    <!-- Total Patients -->
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0 p-3 h-100">
+        <h6 class="text-muted mb-1">Total Patients</h6>
+        <h2 class="text-info mb-0">{{ total_patients_count }}</h2>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

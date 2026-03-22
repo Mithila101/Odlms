@@ -1,0 +1,30 @@
+{% extends "core/base_doctor.html" %}
+{% block title %}Doctor Dashboard{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h3 class="mb-4">Doctor Dashboard</h3>
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card shadow-sm p-3">
+        <div class="text-muted">Assigned</div>
+        <div class="fs-1 fw-bold">{{ assigned_count }}</div>
+        <a class="btn btn-sm btn-outline-primary mt-2" href="{% url 'doctor_assigned_tests' %}">View</a>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm p-3">
+        <div class="text-muted">Pending</div>
+        <div class="fs-1 fw-bold">{{ pending_count }}</div>
+        <a class="btn btn-sm btn-outline-warning mt-2" href="{% url 'doctor_pending_tests' %}">Review</a>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm p-3">
+        <div class="text-muted">Completed</div>
+        <div class="fs-1 fw-bold">{{ completed_count }}</div>
+        <a class="btn btn-sm btn-outline-success mt-2" href="{% url 'doctor_completed_tests' %}">Open</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

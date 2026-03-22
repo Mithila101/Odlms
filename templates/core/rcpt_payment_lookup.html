@@ -1,0 +1,62 @@
+{% extends "core/base_receptionist.html" %}
+{% block title %}Payment Lookup{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h3 class="mb-3">🔎 Payment Lookup</h3>
+  <form method="get" class="row g-2 mb-3">
+    <div class="col-md-3">
+      <input type="text" name="invoice_number" value="{{ form.invoice_number.value|default_if_none:'' }}" class="form-control" placeholder="Invoice #">
+    </div>
+    <div class="col-md-3">
+      <input type="text" name="patient_mobile" value="{{ form.patient_mobile.value|default_if_none:'' }}" class="form-control" placeholder="Patient Mobile">
+    </div>
+    <div class="col-md-3">
+      <button class="btn btn-primary">Search</button>
+      <a href="{% url 'rcpt_payment_lookup' %}" class="btn btn-outline-secondary">Reset</a>
+    </div>
+  </form>
+
+  {% if results %}
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Invoice #</th>
+          <th>Patient</th>
+          <th>Mobile</th>
+          <th>Total</th>
+          <th>Paid</th>
+          <th>Due</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for inv in results %}
+        <tr>
+          <td>{{ inv.invoice_number }}</td>
+          <td>{{ inv.patient_name }}</td>
+          <td>{{ inv.patient_mobile }}</td>
+          <td>৳{{ inv.total_amount }}</td>
+          <td>৳{{ inv.paid_amount }}</td>
+          <td>৳{{ inv.due_amount }}</td>
+          <td>
+            {% if inv.payment_status == "PAID" %}
+              <span class="badge bg-success">PAID</span>
+            {% else %}
+              <span class="badge bg-warning text-dark">DUE</span>
+            {% endif %}
+          </td>
+          <td>
+            <a href="{% url 'rcpt_collect_payment' inv.id %}" class="btn btn-sm btn-primary">Collect</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% elif request.GET %}
+    <p class="text-muted">No invoices found.</p>
+  {% endif %}
+</div>
+{% endblock %}

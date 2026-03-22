@@ -1,0 +1,84 @@
+{% extends "core/base_receptionist.html" %}
+{% block title %}Appointment Inbox{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="fw-bold">📅 Appointment Inbox</h3>
+  </div>
+
+  <form method="get" class="d-flex flex-wrap gap-2 mb-3">
+    <input type="text" name="q" class="form-control" style="max-width:250px"
+           placeholder="Search by name, phone, email..." value="{{ q|default_if_none:'' }}">
+    <select name="status" class="form-select" style="max-width:180px;">
+      <option value="">All Status</option>
+      {% for s in statuses %}
+        <option value="{{ s }}" {% if status == s %}selected{% endif %}>{{ s|title|cut:"_" }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-primary">Filter</button>
+  </form>
+
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>Patient Name</th>
+          <th>Phone</th>
+          <th>Email</th>
+          <th>Doctor</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for appt in page_obj %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ appt.name }}</td>
+          <td>{{ appt.phone }}</td>
+          <td>{{ appt.email }}</td>
+          <td>{% if appt.doctor %}{{ appt.doctor.drName }}{% else %}-{% endif %}</td>
+          <td>{{ appt.date|date:"Y-m-d H:i" }}</td>
+          <td>
+            {% if appt.status == "NEW" %}
+              <span class="badge bg-warning text-dark">New</span>
+            {% elif appt.status == "IN_REVIEW" %}
+              <span class="badge bg-info text-dark">In Review</span>
+            {% elif appt.status == "CONFIRMED" %}
+              <span class="badge bg-success">Confirmed</span>
+            {% elif appt.status == "REJECTED" %}
+              <span class="badge bg-danger">Rejected</span>
+            {% else %}
+              <span class="badge bg-secondary">{{ appt.status }}</span>
+            {% endif %}
+          </td>
+          <td class="d-flex flex-wrap gap-1">
+            <form method="post" action="{% url 'appointment_convert_to_booking' appt.id %}" onsubmit="return confirm('Convert this appointment to booking?');">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-sm btn-outline-primary">
+                <i class="bi bi-arrow-right-square"></i> Convert
+              </button>
+            </form>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="8" class="text-center py-3 text-muted">No appointments found</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mt-3">
+    {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}" class="btn btn-outline-secondary btn-sm">« Prev</a>
+    {% endif %}
+    <span class="mx-2">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}" class="btn btn-outline-secondary btn-sm">Next »</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

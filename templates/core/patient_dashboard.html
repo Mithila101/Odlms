@@ -1,0 +1,107 @@
+{% extends "core/base_patient.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+
+  <!-- Cards -->
+  <div class="row g-3">
+    <div class="col-12 col-sm-6 col-lg-3">
+      <div class="card shadow-sm text-center">
+        <div class="card-body">
+          <div class="fs-1 fw-bold text-primary">{{ total_paid }}</div>
+          <div class="text-muted">Total Paid</div>
+          <a href="{% url 'patient_invoice_list' %}" class="btn btn-primary btn-sm mt-2">View Detail</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-lg-3">
+      <div class="card shadow-sm text-center">
+        <div class="card-body">
+          <div class="fs-1 fw-bold text-danger">{{ total_due }}</div>
+          <div class="text-muted">Total Due</div>
+          <a href="{% url 'patient_invoice_list' %}" class="btn btn-danger btn-sm mt-2">View Detail</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-lg-3">
+      <div class="card shadow-sm text-center">
+        <div class="card-body">
+          <div class="fs-1 fw-bold text-success">{{ total_invoice }}</div>
+          <div class="text-muted">Total Invoice</div>
+          <a href="{% url 'patient_invoice_list' %}" class="btn btn-success btn-sm mt-2">View Detail</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-lg-3">
+      <div class="card shadow-sm text-center">
+        <div class="card-body">
+          <div class="fs-1 fw-bold text-warning">{{ total_report }}</div>
+          <div class="text-muted">Total Report</div>
+          <a href="{% url 'patient_report_list' %}" class="btn btn-warning btn-sm mt-2">View Detail</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick actions -->
+  <div class="d-flex flex-wrap gap-2 my-4">
+    <a href="{% url 'new_test_booking' %}" class="btn btn-primary">
+      <i class="bi bi-calendar-plus me-1"></i> Book a Test
+    </a>
+    <a href="{% url 'patient_booking_list' %}" class="btn btn-outline-primary">
+      <i class="bi bi-list-ul me-1"></i> My Bookings
+    </a>
+    <a href="{% url 'patient_invoice_list' %}" class="btn btn-outline-success">
+      <i class="bi bi-receipt me-1"></i> My Invoices
+    </a>
+    <a href="{% url 'patient_report_list' %}" class="btn btn-outline-warning">
+      <i class="bi bi-file-earmark-medical me-1"></i> My Reports
+    </a>
+  </div>
+
+  
+
+    <!-- Recent Bookings -->
+    <div class="col-12">
+      <div class="card shadow-sm">
+        <div class="card-header bg-light fw-semibold">Recent Bookings</div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-sm table-hover m-0 align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>#</th>
+                  <th>Doctor</th>
+                  <th>Tests</th>
+                  <th>Appt.</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+              {% for b in recent_bookings %}
+                <tr>
+                  <td>#{{ b.id }}</td>
+                  <td>{% if b.doctor %}{{ b.doctor.drName }}{% else %}-{% endif %}</td>
+                  <td>
+                    {% for t in b.tests.all %}{% if not forloop.first %}, {% endif %}{{ t.ltName }}{% endfor %}
+                  </td>
+                  <td>{{ b.appointment_date }} {{ b.appointment_time }}</td>
+                  <td>{{ b.status }}</td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="5" class="text-center py-3">No bookings yet.</td></tr>
+              {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "core/base_receptionist.html" %} 
+
+{% block content %}
+<div class="container-fluid py-4">
+  <div class="row g-4">
+
+    <!-- Today's Appointments -->
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <h5 class="card-title text-muted mb-2">Today's Appointments</h5>
+          <p class="display-5 fw-bold text-primary mb-0">{{ todays_appointments }}</p>
+        </div>
+        <div class="card-footer bg-transparent border-0 pt-0">
+          <a href="{% url 'receptionist_booking_list' %}" class="btn btn-sm btn-outline-primary">
+            View Appointments
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- New Patients -->
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <h5 class="card-title text-muted mb-2">New Patients</h5>
+          <p class="display-5 fw-bold text-success mb-0">{{ new_patients }}</p>
+        </div>
+        <div class="card-footer bg-transparent border-0 pt-0">
+          <a href="{% url 'receptionist_booking_list' %}"  class="btn btn-sm btn-outline-success">
+            View Patient List
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pending Payments -->
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <h5 class="card-title text-muted mb-2">Pending Payments</h5>
+          <p class="display-5 fw-bold text-danger mb-0">{{ pending_payments }}</p>
+        </div>
+        <div class="card-footer bg-transparent border-0 pt-0">
+          <a href="{% url 'rcpt_payment_list' %}" class="btn btn-sm btn-outline-danger">
+            Go to Payment Collection
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

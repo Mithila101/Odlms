@@ -1,0 +1,17 @@
+{% extends "core/base_admin.html" %}
+{% block title %}Delete Employee{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="card shadow-sm p-4">
+    <h4 class="mb-3 text-danger">Delete Employee</h4>
+    <p class="mb-4">Are you sure you want to delete <strong>{{ emp.empName }}</strong> (UID: {{ emp.empUID }}) permanently?</p>
+
+    <form method="post" class="d-flex gap-2">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">Yes, delete</button>
+      <a href="{% url 'admin_employee_list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "core/base_doctor.html" %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="m-0">{{ title }}</h3>
+
+    <form method="get" class="d-flex gap-2">
+      <input type="text" name="q" value="{{ q }}" placeholder="Search booking/patient/test…" class="form-control" style="min-width:240px">
+      <button class="btn btn-primary">Search</button>
+      {% if q %}
+        <a href="?" class="btn btn-outline-secondary">Reset</a>
+      {% endif %}
+    </form>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>Booking</th>
+          <th>Patient</th>
+          <th>Tests</th>
+          <th>Status</th>
+          <th>Uploaded by</th>
+          <th>Updated</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for r in reports %}
+        <tr>
+          <td>{{ forloop.counter0|add:page_obj.start_index }}</td>
+          <td>#{{ r.booking.id }}</td>
+          <td>{{ r.booking.patient.ptName }}</td>
+          <td>
+            {% for t in r.booking.tests.all %}
+              <span class="badge bg-secondary mb-1">{{ t.ltName }}</span>
+            {% empty %}-{% endfor %}
+          </td>
+          <td>
+            {% if r.status == "PENDING" %}
+              <span class="badge bg-warning text-dark">Pending</span>
+            {% elif r.status == "IN_PROGRESS" %}
+              <span class="badge bg-info text-dark">In progress</span>
+            {% elif r.status == "COMPLETED" %}
+              <span class="badge bg-success">Completed</span>
+            {% elif r.status == "DELIVERED" %}
+              <span class="badge bg-primary">Delivered</span>
+            {% else %}
+              <span class="badge bg-light text-dark">{{ r.status }}</span>
+            {% endif %}
+          </td>
+          <td>{% if r.uploaded_by %}{{ r.uploaded_by.empName }}{% else %}-{% endif %}</td>
+          <td>{{ r.updated_at|default:r.created_at|date:"Y-m-d H:i" }}</td>
+          <td class="d-flex flex-wrap gap-2">
+            {% if r.report_file %}
+              <a class="btn btn-sm btn-outline-secondary" href="{% url 'doctor_lab_report_view' r.id %}" target="_blank">View</a>
+            {% endif %}
+            {% if mode == "pending" %}
+              <a class="btn btn-sm btn-outline-success" href="{% url 'admin_lab_report_edit' r.id %}">Add/Update Result</a>
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="8" class="text-center py-4">No data found.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if page_obj.paginator.num_pages > 1 %}
+  <nav aria-label="pagination">
+    <ul class="pagination justify-content-center">
+      {% if page_obj.has_previous %}
+        <li class="page-item"><a class="page-link" href="?q={{ q }}&page={{ page_obj.previous_page_number }}">« Prev</a></li>
+      {% else %}
+        <li class="page-item disabled"><span class="page-link">« Prev</span></li>
+      {% endif %}
+      <li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span></li>
+      {% if page_obj.has_next %}
+        <li class="page-item"><a class="page-link" href="?q={{ q }}&page={{ page_obj.next_page_number }}">Next »</a></li>
+      {% else %}
+        <li class="page-item disabled"><span class="page-link">Next »</span></li>
+      {% endif %}
+    </ul>
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}

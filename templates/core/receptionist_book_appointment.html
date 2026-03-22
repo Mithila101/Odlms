@@ -1,0 +1,131 @@
+{# templates/core/receptionist_book_appointment.html #}
+{% extends "core/base_receptionist.html" %}
+{% load static %}
+
+{% block title %}Book Test Appointment{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h4 class="mb-3">📅 Book Test Appointment</h4>
+
+      <form method="post" class="row g-3">
+        {% csrf_token %}
+
+        <div class="col-md-4">
+          <label class="form-label">Patient</label>
+          <select name="patient_id" class="form-select" required>
+            <option value="" selected disabled>-- Select patient --</option>
+            {% for p in patients %}
+              <option value="{{ p.id }}">{{ p.ptName }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Doctor (optional)</label>
+          <select name="doctor_id" class="form-select">
+            <option value="">-- No doctor --</option>
+            {% for d in doctors %}
+              <option value="{{ d.id }}">{{ d.drName }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-2">
+          <label class="form-label">Date</label>
+          <input type="date" name="appointment_date" class="form-control" required>
+        </div>
+
+        <div class="col-md-2">
+          <label class="form-label">Time</label>
+          <input type="time" name="appointment_time" class="form-control" required>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Select Tests</label>
+          <div id="testList" class="row row-cols-1 row-cols-md-2 g-2">
+            {% for t in tests %}
+              <div class="col">
+                <label class="border rounded p-2 w-100">
+                  <input type="checkbox" name="tests" value="{{ t.ltID }}" class="form-check-input me-2">
+                  <strong>{{ t.ltName }}</strong>
+                  <span class="text-muted">— ৳ {{ t.ltPtCost }}</span>
+                </label>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label">Payment Method</label>
+          <select name="payment_method" class="form-select">
+            <option value="CASH">Cash</option>
+            <option value="CARD">Card</option>
+            <option value="BKASH">bKash</option>
+          </select>
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label">Pay Now (optional)</label>
+          <input type="number" step="0.01" min="0" name="pay_now" class="form-control" placeholder="0.00">
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label">Selected Tests</label>
+          <input id="selectedCount" type="text" class="form-control" value="0" readonly>
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label">Total Cost (৳)</label>
+          <input id="totalCost" type="text" class="form-control" value="0.00" readonly>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Remarks</label>
+          <textarea name="remarks" rows="2" class="form-control" placeholder="Any note..."></textarea>
+        </div>
+
+        <div class="col-12 d-flex gap-2">
+          <button class="btn btn-primary">Save Booking</button>
+          <a href="{% url 'receptionist_dashboard' %}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+{# ✅ prices safely to JS #}
+{{ test_prices|json_script:"test-prices-data" }}
+
+<script>
+  const TEST_PRICES = JSON.parse(
+    document.getElementById("test-prices-data").textContent
+  );
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const container  = document.getElementById("testList");
+    const checks     = container.querySelectorAll('input[type="checkbox"]');
+    const totalField = document.getElementById("totalCost");
+    const countField = document.getElementById("selectedCount");
+
+    function updateTotals() {
+      let total = 0;
+      let count = 0;
+      checks.forEach(cb => {
+        if (cb.checked) {
+          count += 1;
+          // value = ltID (string); TEST_PRICES keys are ltID strings
+          total += Number(TEST_PRICES[cb.value] || 0);
+        }
+      });
+      countField.value = count;
+      totalField.value = total.toFixed(2);
+    }
+
+    checks.forEach(cb => cb.addEventListener("change", updateTotals));
+    updateTotals();
+  });
+</script>
+{% endblock %}

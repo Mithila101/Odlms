@@ -1,0 +1,118 @@
+{% extends "core/base_admin.html" %}
+{% block title %}Add Employee{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <h4 class="mb-1">Add Employee</h4>
+    
+    <a href="{% url 'admin_employee_list' %}" class="btn btn-outline-secondary">← Back to List</a>
+  </div>
+
+  <div class="card shadow-sm border-0">
+   
+    <div class="card-body">
+      <form method="post" class="row g-3" autocomplete="off">
+        {% csrf_token %}
+
+        <div class="col-md-4">
+          <label class="form-label">Employee UID</label>
+          {{ form.empUID }}
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Full Name</label>
+          {{ form.empName }}
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Mobile</label>
+          {{ form.empMobile }}
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Email</label>
+          {{ form.empEmail }}
+        </div>
+
+            <div class="col-md-6">
+          <label class="form-label">Employee Role</label>
+          {{ form.empRole }}
+        </div>
+
+
+        <div class="col-md-4">
+          <label class="form-label">Designation</label>
+          {{ form.designation }}
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Gender</label>
+          {{ form.gender }}
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Joining Date</label>
+          {{ form.joining_date }}
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Password</label>
+          <div class="input-group">
+            {{ form.password }}
+            <button class="btn btn-outline-secondary" type="button" id="togglePwd">Show</button>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Confirm Password</label>
+          <div class="input-group">
+            {{ form.confirm_password }}
+            <button class="btn btn-outline-secondary" type="button" id="toggleCpw">Show</button>
+          </div>
+        </div>
+
+        {% if form.errors %}
+          <div class="col-12">
+            <div class="alert alert-danger">
+              <strong>Please fix the errors:</strong>
+              <ul class="mb-0">
+                {% for field in form %}
+                  {% for err in field.errors %}
+                    <li><strong>{{ field.label }}:</strong> {{ err }}</li>
+                  {% endfor %}
+                {% endfor %}
+                {% for err in form.non_field_errors %}
+                  <li>{{ err }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        {% endif %}
+
+        <div class="col-12 d-flex gap-2">
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-person-plus me-1"></i> Create Employee
+          </button>
+          <a href="{% url 'admin_employee_list' %}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  const toggle = (btnId, inputSelector) => {
+    const btn = document.getElementById(btnId);
+    const input = document.querySelector(inputSelector);
+    if (!btn || !input) return;
+    btn.addEventListener('click', () => {
+      input.type = input.type === 'password' ? 'text' : 'password';
+      btn.textContent = (input.type === 'password') ? 'Show' : 'Hide';
+    });
+  };
+  toggle('togglePwd',  'input[name="password"]');
+  toggle('toggleCpw',  'input[name="confirm_password"]');
+</script>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "core/base_admin.html" %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg border-0">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title">Confirm Delete</h5>
+      </div>
+      <div class="modal-body">
+        <p>
+          Are you sure you want to delete the instrument:
+          <strong>{{ instrument.liName }}</strong> (Code: {{ instrument.liCode }})?
+        </p>
+      </div>
+      <div class="modal-footer">
+        <form method="post">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger">
+            <i class="bi bi-trash"></i> Yes, Delete
+          </button>
+          <a href="{% url 'lab_instrument_list' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

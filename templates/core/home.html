@@ -1,0 +1,1141 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block content %}
+
+
+<style>
+    body {
+      font-family: 'Arial', sans-serif;
+      overflow-x: hidden;
+    }
+    .banner {
+      background: url('images/bannar1.jpeg') no-repeat center center/cover;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+    .banner-overlay {
+      background: rgba(0, 0, 0, 0.5);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    .banner-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+    .banner h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+    }
+    .banner p {
+      font-size: 1.5rem;
+    }
+    .btn-primary {
+      background-color: #4682B4;
+      border: none;
+      padding: 0.75rem 2rem;
+      font-size: 1.2rem;
+    }
+    .btn-primary:hover {
+      background-color: #5F9EA0;
+    }
+    /* About Section */
+    #about {
+      padding: 60px 0;
+      background: #E6F0FA;
+    }
+    .about-img {
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+    .about-img:hover {
+      transform: scale(1.05);
+    }
+    .about-text h2 {
+      color: #4682B4;
+      font-weight: 700;
+    }
+    .about-text p {
+      color: #555;
+      line-height: 1.8;
+    }
+    /* Services Section */
+    #services {
+      padding: 60px 0;
+      background: #fff;
+    }
+    .service-card {
+      border: none;
+      border-radius: 15px;
+      background: #fff;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      height: 100%;
+      transition: all 0.3s ease;
+    }
+    .service-card:hover {
+      background: #87CEEB;
+      color: #fff;
+      transform: translateY(-10px);
+    }
+    .service-card h4 {
+      color: #4682B4;
+      font-weight: 600;
+    }
+    .service-card p {
+      color: #666;
+    }
+    .service-card:hover h4,
+    .service-card:hover p {
+      color: #fff;
+    }
+    
+
+/* Features Section */
+    #features {
+      padding: 60px 0;
+      background: #fff;
+    }
+    .features-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .features-header h2 {
+      color: #4682B4;
+      font-weight: 700;
+      font-size: 2.5rem;
+    }
+    .features-header p {
+      color: #666;
+      font-size: 1.1rem;
+    }
+    .feature-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      height: 100%;
+      transition: all 0.3s ease;
+    }
+    .feature-card:hover {
+      background: #87CEEB;
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transform: translateY(-10px);
+    }
+    .feature-card img {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 15px;
+    }
+    .feature-card h4 {
+      color: #4682B4;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .feature-card p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+    .feature-card:hover h4,
+    .feature-card:hover p {
+      color: #fff;
+    }
+
+
+
+
+    
+    @media (max-width: 768px) {
+      .banner h1 {
+        font-size: 2.5rem;
+      }
+      .banner p {
+        font-size: 1.2rem;
+      }
+      .navbar-brand {
+        font-size: 1.5rem;
+      }
+      .nav-link {
+        font-size: 1rem;
+      }
+      .about-img {
+        margin-top: 20px;
+      }
+      .service-card {
+        margin-bottom: 20px;
+      }
+      .contact-form {
+        padding: 15px;
+      }
+    }
+    
+
+
+    /* hero section */
+.hero {
+  width: 100%;
+  min-height: calc(100vh - 112px);
+  padding: 80px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.hero .container {
+  z-index: 3;
+}
+
+.hero .welcome h2 {
+  margin: 0;
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.hero .welcome p {
+  font-size: 24px;
+  margin: 0;
+}
+
+
+
+/*--------------------------------------------------------------
+# Services Section
+--------------------------------------------------------------*/
+.services .service-item {
+  background-color: var(--surface-color);
+  text-align: center;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 85%);
+  padding: 80px 20px;
+  transition: all ease-in-out 0.3s;
+  height: 100%;
+}
+
+.services .service-item .icon {
+  margin: 0 auto;
+  width: 64px;
+  height: 64px;
+  background: var(--accent-color);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  transition: 0.3s;
+  transform-style: preserve-3d;
+}
+
+.services .service-item .icon i {
+  color: var(--contrast-color);
+  font-size: 28px;
+  transition: ease-in-out 0.3s;
+}
+
+.services .service-item .icon::before {
+  position: absolute;
+  content: "";
+  left: -8px;
+  top: -8px;
+  height: 100%;
+  width: 100%;
+  background: color-mix(in srgb, var(--accent-color), transparent 80%);
+  border-radius: 5px;
+  transition: all 0.3s ease-out 0s;
+  transform: translateZ(-1px);
+}
+
+.services .service-item h3 {
+  font-weight: 700;
+  margin: 10px 0 15px 0;
+  font-size: 22px;
+}
+
+.services .service-item p {
+  line-height: 24px;
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+.services .service-item:hover {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.services .service-item:hover .icon {
+  background: var(--surface-color);
+}
+
+.services .service-item:hover .icon i {
+  color: var(--accent-color);
+}
+
+.services .service-item:hover .icon::before {
+  background: color-mix(in srgb, var(--background-color), transparent 70%);
+}
+
+.services .service-item:hover h3,
+.services .service-item:hover p {
+  color: var(--contrast-color);
+}
+
+
+
+.department-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
+            background-color: #fff;
+            margin-bottom: 20px; /* Space between cards */
+        }
+        .department-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        .department-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+        .department-card .card-body {
+            padding: 20px;
+        }
+        .department-card .card-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #0056b3; /* Primary color for titles */
+            margin-bottom: 10px;
+        }
+        .department-card .card-text {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.6;
+        }
+        .department-card .card-footer {
+            background-color: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .department-card .card-footer .btn {
+            font-size: 0.9rem;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            color: #004085;
+            font-weight: 700;
+        }
+        .section-subtitle {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 1.2rem;
+            color: #6c757d;
+        }
+        /* Hero section for a more prominent title */
+        .hero-section {
+            background: linear-gradient(rgba(0, 78, 148, 0.8), rgba(0, 78, 148, 0.8)), url('https://via.placeholder.com/1920x400/004e94/ffffff?text=Our+Departments') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 50px;
+            border-radius: 10px;
+        }
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+        }
+        .hero-section p {
+            font-size: 1.3rem;
+            margin-top: 15px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .department-card img {
+                height: 180px;
+            }
+        }
+        @media (max-width: 576px) {
+            .hero-section {
+                padding: 60px 0;
+            }
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .department-card img {
+                height: 150px;
+            }
+        }
+
+
+/*--------------------------------------------------------------
+# Doctors Section
+--------------------------------------------------------------*/
+.doctors .team-member {
+  background-color: var(--surface-color);
+  box-shadow: 0px 2px 15px rgba(0, 0, 0, 0.1);
+  position: relative;
+  border-radius: 5px;
+  transition: 0.5s;
+  padding: 30px;
+  height: 100%;
+}
+
+@media (max-width: 468px) {
+  .doctors .team-member {
+    flex-direction: column;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+}
+
+.doctors .team-member .pic {
+  overflow: hidden;
+  width: 150px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.doctors .team-member .pic img {
+  transition: ease-in-out 0.3s;
+}
+
+.doctors .team-member:hover {
+  transform: translateY(-10px);
+}
+
+.doctors .team-member .member-info {
+  padding-left: 30px;
+}
+
+@media (max-width: 468px) {
+  .doctors .team-member .member-info {
+    padding: 30px 0 0 0;
+    text-align: center;
+  }
+}
+
+.doctors .team-member h4 {
+  font-weight: 700;
+  margin-bottom: 5px;
+  font-size: 20px;
+}
+
+.doctors .team-member span {
+  display: block;
+  font-size: 15px;
+  padding-bottom: 10px;
+  position: relative;
+  font-weight: 500;
+}
+
+.doctors .team-member span::after {
+  content: "";
+  position: absolute;
+  display: block;
+  width: 50px;
+  height: 1px;
+  background: color-mix(in srgb, var(--default-color), transparent 85%);
+  bottom: 0;
+  left: 0;
+}
+
+@media (max-width: 468px) {
+  .doctors .team-member span::after {
+    left: calc(50% - 25px);
+  }
+}
+
+.doctors .team-member p {
+  margin: 10px 0 0 0;
+  font-size: 14px;
+}
+
+.doctors .team-member .social {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  width: 100%;
+}
+
+@media (max-width: 468px) {
+  .doctors .team-member .social {
+    justify-content: center;
+  }
+}
+
+.doctors .team-member .social a {
+  background: color-mix(in srgb, var(--default-color), transparent 94%);
+  transition: ease-in-out 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px;
+  width: 36px;
+  height: 36px;
+}
+
+.doctors .team-member .social a i {
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+  font-size: 16px;
+  margin: 0 2px;
+}
+
+.doctors .team-member .social a:hover {
+  background: var(--accent-color);
+}
+
+.doctors .team-member .social a:hover i {
+  color: var(--contrast-color);
+}
+
+.doctors .team-member .social a+a {
+  margin-left: 8px;
+}
+
+
+
+.contact {
+      padding: 60px 0;
+      color: #333;
+      background-color: #eff5f5;
+    }
+    .contact .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .contact .info-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+    .contact .info-item i {
+      font-size: 24px;
+      color: #2571d4;
+      margin-right: 15px;
+      background: #fff;
+      padding: 12px;
+      border-radius: 50%;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .contact .info-item h4 {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #000;
+    }
+    .contact .info-item p {
+      margin: 0;
+      font-size: 14px;
+      color: #444;
+    }
+    .contact form .form-control {
+      border-radius: 0;
+      box-shadow: none;
+      margin-bottom: 15px;
+    }
+    .contact form button {
+      border-radius: 25px;
+      padding: 10px 25px;
+    }
+
+   
+/*--------------------------------------------------------------
+# Global Footer
+--------------------------------------------------------------*/
+.footer {
+  
+  background-color:black;
+  border-top: 1px solid color-mix(in srgb, var(--accent-color), transparent 75%);
+  font-size: 14px;
+  position: relative;
+}
+
+.footer .footer-top {
+  padding-top: 50px;
+}
+
+.footer .footer-about .logo {
+  line-height: 1;
+  margin-bottom: 25px;
+}
+
+.footer .footer-about .logo img {
+  max-height: 40px;
+  margin-right: 6px;
+}
+
+.footer .footer-about .logo span {
+  color: var(--heading-color);
+  font-family: var(--heading-font);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.footer .footer-about p {
+  font-size: 14px;
+  font-family: var(--heading-font);
+}
+
+.footer .social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 50%);
+  font-size: 16px;
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+  margin-right: 10px;
+  transition: 0.3s;
+}
+
+.footer .social-links a:hover {
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.footer h4 {
+  font-size: 16px;
+  font-weight: bold;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.footer .footer-links {
+  margin-bottom: 30px;
+}
+
+.footer .footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer .footer-links ul i {
+  padding-right: 2px;
+  font-size: 12px;
+  line-height: 0;
+}
+
+.footer .footer-links ul li {
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+}
+
+.footer .footer-links ul li:first-child {
+  padding-top: 0;
+}
+
+.footer .footer-links ul a {
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+  display: inline-block;
+  line-height: 1;
+}
+
+.footer .footer-links ul a:hover {
+  color: var(--accent-color);
+}
+
+.footer .footer-contact p {
+  margin-bottom: 5px;
+}
+
+.footer .copyright {
+  padding-top: 25px;
+  padding-bottom: 25px;
+  border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+}
+
+.footer .copyright p {
+  margin-bottom: 0;
+}
+
+.footer .credits {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+
+
+
+
+    </style>
+
+
+<main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section light-background">
+
+      <img src="static/img/hero-bg.jpg" alt="" data-aos="fade-in">
+
+      <div class="container position-relative">
+
+        <div class="welcome position-relative" data-aos="fade-down" data-aos-delay="100">
+          <h2>WELCOME TO ODLMSLAB</h2>
+          <p>Your Trusted Online Diagnostic Lab Management System</p>
+        </div>
+</div>
+</section>
+
+
+
+
+<!-- About Section -->
+    <section id="about" class="about section">
+
+      <div class="container">
+
+        <div class="row gy-4 gx-5">
+
+          <div class="col-lg-6 position-relative align-self-start" data-aos="fade-up" data-aos-delay="200">
+            <img src="static/img/about.jpg" class="img-fluid" alt="">
+            <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" class="glightbox pulsating-play-btn"></a>
+          </div>
+
+          <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="100">
+            <h3>About Us</h3>
+            <p>
+              We are dedicated to providing world-class diagnostic services with state-of-the-art medical equipment and highly skilled professionals.
+               Our mission is to make healthcare accessible, affordable, and efficient for all, ensuring you receive the best care possible.
+            </p>
+            
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /About Section -->
+
+
+
+    <!-- Services Section -->
+    <section id="services" class="services section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Services</h2>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="service-item  position-relative">
+              <div class="icon">
+                <i class="fas fa-heartbeat"></i>
+              </div>
+              <a href="#" class="stretched-link">
+                <h3>Blood Test</h3>
+              </a>
+              <p>Comprehensive blood testing with accurate and timely results to support your health journey.</p>
+            </div>
+          </div><!-- End Service Item -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="service-item position-relative">
+              <div class="icon">
+                <i class="fas fa-pills"></i>
+              </div>
+              <a href="#" class="stretched-link">
+                <h3>Urine Test</h3>
+              </a>
+              <p>Detailed urine analysis offering insights for effective health monitoring and diagnosis.</p>
+            </div>
+          </div><!-- End Service Item -->
+
+          
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="service-item position-relative">
+              <div class="icon">
+                <i class="fas fa-dna"></i>
+              </div>
+              <a href="#" class="stretched-link">
+                <h3>X-Ray</h3>
+              </a>
+              <p>Advanced X-ray imaging providing precise diagnostics with cutting-edge technology.</p>
+              <a href="#" class="stretched-link"></a>
+            </div>
+          </div><!-- End Service Item -->
+
+          
+
+        </div>
+
+      </div>
+
+    </section><!-- /Services Section -->
+
+
+
+
+
+    <!-- ======= Appointment Section ======= -->
+<section id="appointment" class="py-5">
+  <div class="container">
+    <div class="section-title text-center">
+      <h2>Appointment</h2>
+      <p>Book your appointment with our doctors.</p>
+    </div>
+
+    <form method="post" action="{% url 'appointment_request' %}" class="row g-3">
+      {% csrf_token %}
+
+      <div class="col-md-4">
+        <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+      </div>
+
+      <div class="col-md-4">
+        <input type="email" name="email" class="form-control" placeholder="Your Email" required>
+      </div>
+
+      <div class="col-md-4">
+        <input type="tel" name="phone" class="form-control" placeholder="Your Phone" required>
+      </div>
+
+      <div class="col-md-4">
+        <!-- datetime-local → form এ preferred_datetime ফিল্ড -->
+        <input type="datetime-local" name="preferred_datetime" class="form-control" required>
+      </div>
+
+      <div class="col-md-4">
+        <select name="department" class="form-select" required>
+          <option value="">Select Department</option>
+          {% if departments %}
+            {% for d in departments %}
+              <option value="{{ d.deptName }}">{{ d.deptName }}</option>
+            {% endfor %}
+          {% else %}
+            <!-- যদি Department মডেল না থাকে, স্ট্যাটিক অপশন রাখো -->
+            <option>Pathology</option>
+            <option>Radiology</option>
+            <option>Microbiology</option>
+          {% endif %}
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <select name="doctor" class="form-select">
+          <option value="">Select Doctor (optional)</option>
+          {% for dr in doctors %}
+            <option value="{{ dr.id }}">{{ dr.drName }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="col-12">
+        <textarea name="message" rows="4" class="form-control" placeholder="Message (Optional)"></textarea>
+      </div>
+
+      <div class="col-12 text-center">
+        <button type="submit" class="btn btn-primary px-5">Make an Appointment</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+
+
+
+
+
+<div class="hero-section">
+        <div class="container">
+            <h1>Our Specialized Departments</h1>
+            <p>Providing cutting-edge diagnostic services across a wide range of medical fields with expert care and advanced technology.</p>
+        </div>
+    </div>
+
+    <div class="container my-5">
+        <h2 class="section-title">Explore Our Key Areas of Expertise</h2>
+        <p class="section-subtitle">Each department is equipped with state-of-the-art instruments and staffed by highly qualified professionals dedicated to accurate and timely diagnostics.</p>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="departments-container">
+            <!-- Department cards will be dynamically loaded here -->
+        </div>
+    </div>
+
+
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Dynamic content for departments
+        const departmentsData = [
+            {
+                name: "Pathology",
+                description: "Comprehensive analysis of tissue, blood, and body fluid samples for accurate disease diagnosis.",
+                imageUrl: "/static/img/departments-1.jpg", 
+                icon: "fas fa-microscope"
+            },
+            {
+                name: "Radiology",
+                description: "Advanced imaging services including X-rays, MRI, CT scans, and Ultrasound for precise internal visualization.",
+                imageUrl: "/static/img/departments-2.jpg",
+                icon: "fas fa-x-ray"
+            },
+            {
+                name: "Microbiology",
+                description: "Identification of infectious agents like bacteria, viruses, and fungi to guide effective treatment.",
+                imageUrl: "/static/img/departments-3.jpg",
+                icon: "fas fa-bacteria"
+            },
+            {
+                name: "Clinical Chemistry",
+                description: "Measurement of chemical components in blood and urine for organ function assessment and disease monitoring.",
+                imageUrl: "/static/img/departments-4.jpg",
+                icon: "fas fa-flask"
+            },
+            {
+                name: "Hematology",
+                description: "Detailed analysis of blood cells and coagulation parameters to diagnose blood disorders.",
+                imageUrl: "/static/img/departments-5.jpg",
+                icon: "fas fa-tint"
+            },
+            {
+                name: "Immunology",
+                description: "Studies of the immune system to detect autoimmune diseases, allergies, and immune deficiencies.",
+                imageUrl: "/static/img/departments-3.jpg",
+                icon: "fas fa-shield-alt"
+            }
+        ];
+
+        const departmentsContainer = document.getElementById('departments-container');
+
+        departmentsData.forEach(department => {
+            const colDiv = document.createElement('div');
+            colDiv.className = 'col';
+
+            colDiv.innerHTML = `
+                <div class="card department-card h-100">
+                    <img src="${department.imageUrl}" class="card-img-top" alt="${department.name} Department">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="${department.icon} me-2"></i>${department.name}
+                        </h5>
+                        <p class="card-text">${department.description}</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="#" class="btn btn-primary btn-sm">Learn More <i class="fas fa-arrow-right ms-1"></i></a>
+                    </div>
+                </div>
+            `;
+            departmentsContainer.appendChild(colDiv);
+        });
+    </script>
+
+
+
+
+
+
+
+<section id="contact" class="contact">
+  <div class="container">
+
+    <!-- Section Title -->
+    <div class="section-title">
+      <h2>Contact</h2>
+      <p>Get in touch with us for any queries</p>
+    </div>
+
+    <div class="row gy-4">
+      
+      <!-- Left Info -->
+      <div class="col-lg-4">
+        <div class="info">
+
+          <div class="info-item">
+            <i class="bi bi-geo-alt"></i>
+            <div>
+              <h4>Location</h4>
+              <p>Dhaka, Bangladesh</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <i class="bi bi-telephone"></i>
+            <div>
+              <h4>Call Us</h4>
+              <p>+88 0104894973</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <i class="bi bi-envelope"></i>
+            <div>
+              <h4>Email Us</h4>
+              <p>lab@gmail.com</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right Contact Form -->
+
+
+    
+      <div class="col-lg-8">
+        <form method="post" action="{% url 'contact_form' %}">
+          {% csrf_token %}
+          <div class="row">
+            <div class="col-md-6">
+              <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+            </div>
+            <div class="col-md-6">
+              <input type="email" name="email" class="form-control" placeholder="Your Email" required>
+            </div>
+          </div>
+          <input type="text" name="subject" class="form-control" placeholder="Subject" required>
+          <textarea class="form-control" name="message" rows="5" placeholder="Message" required></textarea>
+          <div class="text-center mt-3">
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<footer id="footer" class="footer light-background py-5 mt-5">
+
+  <div class="container footer-top">
+    <div class="row gy-4">
+      
+      <!-- About Section -->
+      <div class="col-lg-4 col-md-6 footer-about">
+        <a href="{% url 'home' %}" class="logo d-flex align-items-center">
+          <i class="bi bi-hospital me-2 text-primary fs-3"></i>
+          <span class="sitename fw-bold fs-4">ODLMS</span>
+        </a>
+        <p class="mt-3">
+          Your trusted Online Diagnostic Lab Management System — providing fast, secure, and reliable medical test management for patients, doctors, and technicians.
+        </p>
+
+        <div class="footer-contact pt-2">
+          <p><i class="bi bi-geo-alt-fill me-2 text-primary"></i> Dhaka, Bangladesh</p>
+          <p><i class="bi bi-telephone-fill me-2 text-primary"></i> +880 1777-555-999</p>
+          <p><i class="bi bi-envelope-fill me-2 text-primary"></i> support@odlms.com</p>
+        </div>
+
+        <div class="social-links d-flex mt-3">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-linkedin"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+
+      <!-- Useful Links -->
+      <div class="col-lg-2 col-md-3 footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="{% url 'home' %}">Home</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Services</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="col-lg-2 col-md-3 footer-links">
+        <h4>Our Services</h4>
+        <ul>
+          <li><a href="#">Online Test Booking</a></li>
+          <li><a href="#">Digital Reports</a></li>
+          <li><a href="#">Doctor Consultation</a></li>
+          <li><a href="#">Home Sample Collection</a></li>
+        </ul>
+      </div>
+
+      <!-- Support -->
+      <div class="col-lg-2 col-md-3 footer-links">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <!-- Working Hours -->
+      <div class="col-lg-2 col-md-3 footer-links">
+        <h4>Working Hours</h4>
+        <ul>
+          <li><a href="#">Mon - Fri: 8:00 AM - 8:00 PM</a></li>
+          <li><a href="#">Sat: 9:00 AM - 5:00 PM</a></li>
+          <li><a href="#">Sun: Closed</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="container copyright text-center mt-4">
+    <p>© <span>Copyright</span> <strong class="px-1 sitename">ODLMS</strong> <span>All Rights Reserved</span></p>
+    <p class="small text-muted">Designed & Developed by <strong>Tania Team</strong></p>
+  </div>
+</footer>
+
+
+
+{% endblock %}

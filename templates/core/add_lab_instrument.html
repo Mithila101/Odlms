@@ -1,0 +1,42 @@
+{% extends "core/base_admin.html" %}
+{% load widget_tweaks %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">Add Lab Instrument</h4>
+    </div>
+    <div class="card-body">
+      <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label">Name</label>
+          {{ form.liName|add_class:"form-control" }}
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Code</label>
+          {{ form.liCode|add_class:"form-control" }}
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Production Cost</label>
+            {{ form.liProdCost|add_class:"form-control" }}
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Patient Cost</label>
+            {{ form.liPtCost|add_class:"form-control" }}
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Employee ID</label>
+          {{ form.empIuid|add_class:"form-control" }}
+        </div>
+        <button type="submit" class="btn btn-success">
+          <i class="bi bi-plus-circle"></i> Add Instrument
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

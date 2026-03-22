@@ -1,0 +1,16 @@
+{% extends "core/base_admin.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2>Edit Test Category</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">
+      <i class="bi bi-save"></i> Update Test
+    </button>
+    <a href="{% url 'test_category_list' %}" class="btn btn-secondary">Back</a>
+  </form>
+</div>
+{% endblock %}

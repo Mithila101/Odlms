@@ -1,0 +1,91 @@
+{% extends "core/base_admin.html" %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block content %}
+<div class="container my-4">
+  <div class="card shadow-lg border-0 rounded-4">
+    <div class="card-header bg-primary text-white py-3 rounded-top-4">
+      <h4 class="mb-0"><i class="bi bi-person-plus"></i> Add New Doctor</h4>
+    </div>
+
+    <div class="card-body bg-light">
+      <form method="post" class="row g-3">
+        {% csrf_token %}
+
+        {% if form.errors %}
+          <div class="alert alert-danger">
+            <strong>⚠ Please correct the following errors:</strong>
+            {{ form.errors }}
+          </div>
+        {% endif %}
+
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Full Name</label>
+          {{ form.drName|add_class:"form-control" }}
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Mobile</label>
+          {{ form.drMobile|add_class:"form-control" }}
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Email</label>
+          {{ form.drEmail|add_class:"form-control" }}
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Gender</label>
+          {{ form.drGender|add_class:"form-select" }}
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Religion</label>
+          {{ form.drReligion|add_class:"form-control" }}
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Blood Group</label>
+          {{ form.drBloodg|add_class:"form-select" }}
+        </div>
+
+        
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Birthday</label>
+          {{ form.drBirthday|add_class:"form-control" }}
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Marital Status</label>
+          {{ form.drMaritals|add_class:"form-select" }}
+        </div>
+
+        <div class="col-md-12">
+          <label class="form-label fw-semibold">Address</label>
+          {{ form.drAddress|add_class:"form-control" }}
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Password</label>
+          {{ form.drPassword|add_class:"form-control" }}
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Assign Employee</label>
+          {{ form.emp|add_class:"form-select" }}
+        </div>
+
+        <div class="col-12 text-end mt-4">
+          <button type="submit" class="btn btn-success px-4 me-2">
+            <i class="bi bi-save"></i> Save Doctor
+          </button>
+          <a href="{% url 'admin_doctor_list' %}" class="btn btn-secondary px-4">
+            <i class="bi bi-arrow-left"></i> Back
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

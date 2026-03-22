@@ -1,0 +1,115 @@
+{% extends "core/base_admin.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Doctor List</h3>
+    <a href="{% url 'admin_add_doctor' %}" class="btn btn-primary btn-sm">
+      <i class="bi bi-person-plus"></i> Add Doctor
+    </a>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle" id="doctorTable">
+          <thead >
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Mobile</th>
+              <th>Email</th>
+              <th>Gender</th>
+              <th>Age</th>
+              <th>Employee</th>
+              <th>Created</th>
+              <th class="text-center">Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for doctor in doctors %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td>{{ doctor.drName }}</td>
+              <td>{{ doctor.drMobile }}</td>
+              <td>{{ doctor.drEmail }}</td>
+              <td>{{ doctor.drGender }}</td>
+              <td>{{ doctor.drAge }}</td>
+              <td>{% if doctor.emp %}{{ doctor.emp.empName }}{% else %}N/A{% endif %}</td>
+              <td>{{ doctor.drcreated_at|date:"d M Y" }}</td>
+
+              <td class="text-center">
+                <a href="{% url 'admin_edit_doctor' doctor.id %}"
+                   class="btn btn-sm btn-warning" title="Edit">
+                  <i class="bi bi-pencil-square"></i>
+                </a>
+
+                <button type="button"
+                        class="btn btn-sm btn-danger"
+                        title="Delete"
+                        data-bs-toggle="modal"
+                        data-bs-target="#deleteModal"
+                        data-name="{{ doctor.drName }}"
+                        data-url="{% url 'admin_delete_doctor' doctor.id %}">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="8" class="text-center text-muted py-4">
+                No Doctors Available
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ✅ Single Delete Modal (table এর বাইরে রাখো) -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title">
+          <i class="bi bi-exclamation-triangle me-2"></i>Confirm Delete
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        Are you sure you want to delete <strong id="deleteDoctorName">this doctor</strong>?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <a href="#" id="deleteDoctorBtn" class="btn btn-danger">Yes, Delete</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // DataTables
+  $(document).ready(function () {
+    $('#doctorTable').DataTable();
+  });
+
+  // Modal data set (name + delete url)
+  const deleteModal = document.getElementById('deleteModal');
+  deleteModal.addEventListener('show.bs.modal', function (event) {
+    const button = event.relatedTarget;
+    const name = button.getAttribute('data-name');
+    const url = button.getAttribute('data-url');
+
+    document.getElementById('deleteDoctorName').textContent = name;
+    document.getElementById('deleteDoctorBtn').setAttribute('href', url);
+  });
+</script>
+
+{% endblock %}

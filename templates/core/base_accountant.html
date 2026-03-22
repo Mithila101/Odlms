@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accountant Dashboard - ODLMS</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+ <!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- DataTables CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.5/css/dataTables.bootstrap5.min.css">
+
+<!-- jQuery (DataTables dependency) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- DataTables JS -->
+<script src="https://cdn.datatables.net/1.13.5/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.5/js/dataTables.bootstrap5.min.js"></script>
+
+  <style>
+    body {
+      overflow-x: hidden;
+      background-color: #f0f4f8;
+    }
+    .navbar {
+      background: linear-gradient(90deg, #007bff, #00c6ff);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    .navbar-brand, .navbar-text {
+      color: #e7e5e5 !important;
+    }
+    .sidebar {
+  height: calc(100vh - 56px);
+  width: 250px;
+  position: fixed;
+  top: 56px;
+  left: -250px;
+  background: linear-gradient(180deg, #82a6cc, #90b6e7);
+  padding-top: 20px;
+  transition: all 0.3s;
+  z-index: 1000;
+
+  overflow-y: auto;   
+  scrollbar-width: thin;  
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 6px;   
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.2);
+  border-radius: 10px;
+}
+
+    .sidebar.active {
+      left: 0;
+    }
+    .sidebar a {
+      display: block;
+      color: #111111;
+      padding: 15px 20px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+    .sidebar a:hover {
+      
+      color: #a34c9f;
+      transform: translateX(10px);
+    }
+    .content {
+      margin-left: 0;
+      padding: 20px;
+      margin-top: 56px;
+      transition: all 0.3s;
+    }
+    @media (min-width: 768px) {
+      .sidebar {
+        left: 0;
+      }
+      .content {
+        margin-left: 250px;
+      }
+    }
+    .profile-section {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .profile-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+    .stat-card {
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(43, 41, 41, 0.1);
+      text-align: center;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: bold;
+    }
+    .stat-title {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+    .btn-view {
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+    .footer {
+      background-color: #e9ecef;
+      text-align: center;
+      padding: 10px;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      left: 0;
+    }
+    @media (min-width: 768px) {
+      .footer {
+        width: calc(100% - 250px);
+        left: 250px;
+      }
+    }
+  </style>
+</head>
+
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#">ODLMS</a>
+            <div class="d-flex">
+                <a href="{% url 'logout' %}" class="nav-link text-white">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="d-flex"></div>
+
+  <!-- Sidebar -->
+   <div class="sidebar bg-light p-3" style="width:250px; min-height:100vh; margin-top:56px;"></div>
+<div class="sidebar" id="sidebar">
+
+<h5 class="text-center mb-3">💰 Accountant</h5>
+    <ul class="nav flex-column">
+      <li class="nav-item"><a class="nav-link text-white" href="#">🏠 Dashboard</a></li>
+      <li class="nav-item"><a class="nav-link text-white" href="#">💵 Payment Records</a></li>
+      <li class="nav-item"><a class="nav-link text-white" href="#">🧾 Generate Invoice</a></li>
+      <li class="nav-item"><a class="nav-link text-white" href="#">📊 Financial Reports</a></li>
+      <li class="nav-item"><a class="nav-link text-white" href="#">⚙️ Manage Expenses</a></li>
+      <li class="nav-item mt-3 border-top pt-2"><a class="nav-link text-danger" href="#">🚪 Logout</a></li>
+    </ul>>
+
+
+</div>
+
+
+
+
+
+
+<div class="content">
+      {% block content %}
+      {% endblock %}
+  </div>
+
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('sidebarToggle').addEventListener('click', function() {
+      document.getElementById('sidebar').classList.toggle('active');
+    });
+    // Simulate dynamic data update (example)
+    setTimeout(() => {
+      document.querySelectorAll('.stat-number')[0].textContent = '0'; // Example dynamic update
+    }, 5000);
+  </script>
+
+
+<!-- jQuery (needed for DataTables) -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- DataTables JS -->
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+</body>
+</html>

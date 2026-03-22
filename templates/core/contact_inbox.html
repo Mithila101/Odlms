@@ -1,0 +1,78 @@
+{% extends "core/base_receptionist.html" %}
+{% block title %}Contact Inbox{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
+    <h3 class="m-0">📥 Contact Inbox</h3>
+    <form method="get" class="d-flex flex-wrap gap-2">
+      <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Search...">
+      <select name="status" class="form-select">
+  <option value="">All</option>
+  {% for s in statuses %}
+    <option value="{{ s }}" {% if status == s %}selected{% endif %}>{{ s }}</option>
+  {% endfor %}
+</select>
+      <input type="date" name="start" value="{{ start }}" class="form-control">
+      <input type="date" name="end" value="{{ end }}" class="form-control">
+      <button class="btn btn-primary">Filter</button>
+      <a class="btn btn-outline-secondary" href="?{% if q %}q={{q}}&{% endif %}{% if status %}status={{status}}&{% endif %}{% if start %}start={{start}}&{% endif %}{% if end %}end={{end}}&{% endif %}export=csv">Export CSV</a>
+    </form>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>When</th>
+          <th>From</th>
+          <th>Contact</th>
+          <th>Subject</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for m in messages_list %}
+        <tr>
+          <td>{{ m.created_at|date:"Y-m-d H:i" }}</td>
+          <td>{{ m.name }}</td>
+          <td>
+            {% if m.email %}<div class="small">{{ m.email }}</div>{% endif %}
+            {% if m.phone %}<div class="small">{{ m.phone }}</div>{% endif %}
+          </td>
+          <td>
+            <div class="fw-semibold">{{ m.subject }}</div>
+            <div class="text-muted small text-truncate" style="max-width:380px">{{ m.message }}</div>
+          </td>
+          <td>
+            {% if m.status == "NEW" %}<span class="badge bg-warning text-dark">NEW</span>
+            {% elif m.status == "IN_REVIEW" %}<span class="badge bg-info text-dark">IN REVIEW</span>
+            {% elif m.status == "RESOLVED" %}<span class="badge bg-success">RESOLVED</span>
+            {% else %}<span class="badge bg-secondary">REJECTED</span>{% endif %}
+          </td>
+          <td class="text-end">
+            <a class="btn btn-sm btn-outline-primary" href="{% url 'contact_view_reply' m.id %}">Open</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="text-center py-4">No messages.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if page_obj.paginator.num_pages > 1 %}
+  <nav class="mt-3">
+    <ul class="pagination justify-content-center">
+      <li class="page-item {% if not page_obj.has_previous %}disabled{% endif %}">
+        <a class="page-link" href="?page={{ page_obj.previous_page_number }}&q={{ q }}&status={{ status }}&start={{ start }}&end={{ end }}">« Prev</a>
+      </li>
+      <li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span></li>
+      <li class="page-item {% if not page_obj.has_next %}disabled{% endif %}">
+        <a class="page-link" href="?page={{ page_obj.next_page_number }}&q={{ q }}&status={{ status }}&start={{ start }}&end={{ end }}">Next »</a>
+      </li>
+    </ul>
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}

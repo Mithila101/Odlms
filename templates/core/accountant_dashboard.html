@@ -1,0 +1,29 @@
+{% extends "core/base_accountant.html" %}
+{% load static %}
+{% block content %}
+
+  <!-- Main Content -->
+
+    <div class="row g-4 mt-4">
+      <div class="col-md-4">
+        <div class="card shadow-sm border-0 p-3">
+          <h6 class="text-muted">Today's Revenue</h6>
+          <h2 class="text-success">৳12,500</h2>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm border-0 p-3">
+          <h6 class="text-muted">Pending Invoices</h6>
+          <h2 class="text-warning">5</h2>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm border-0 p-3">
+          <h6 class="text-muted">Expenses This Month</h6>
+          <h2 class="text-danger">৳4,300</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends "core/base_admin.html" %}
+{% block title %}Add Invoice{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h3 class="mb-3">Add Invoice</h3>
+
+  <!-- Load/Reset -->
+  <form method="get" class="row g-2 mb-4" action="">
+    <div class="col-auto">
+      <input type="number" name="booking" class="form-control" placeholder="Enter Booking ID">
+    </div>
+    <div class="col-auto">
+      <button class="btn btn-primary" type="submit">Load Booking</button>
+      <a href="{% url 'admin_add_invoice' %}" class="btn btn-outline-secondary">Reset</a>
+    </div>
+  </form>
+
+  <!-- Booking summary (only if loaded) -->
+  {% if booking %}
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title mb-2">Booking #{{ booking.id }}</h5>
+      <p class="mb-1"><b>Patient:</b> {{ booking.patient.ptName }} ({{ booking.patient.ptMobile }})</p>
+      <p class="mb-1"><b>Doctor:</b> {% if booking.doctor %}{{ booking.doctor.drName }}{% else %}-{% endif %}</p>
+      <p class="mb-2"><b>Appt.:</b> {{ booking.appointment_date }} {{ booking.appointment_time }}</p>
+
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered">
+          <thead class="table-light">
+            <tr><th>Test</th><th class="text-end">Price</th></tr>
+          </thead>
+          <tbody>
+            {% for t in tests %}
+              <tr>
+                <td>{{ t.ltName }}</td>
+                <td class="text-end">{{ t.ltPtCost }}</td>
+              </tr>
+            {% endfor %}
+            <tr class="table-light">
+              <th class="text-end">Total</th>
+              <th class="text-end">{{ total }}</th>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Create form -->
+  <form method="post" class="card">
+    {% csrf_token %}
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label">Booking ID</label>
+          {{ form.booking_id }}
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Paid Now</label>
+          {{ form.paid_now }}
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Payment Method</label>
+          {{ form.payment_method }}
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Reference</label>
+          {{ form.reference }}
+        </div>
+        <div class="col-12">
+          <label class="form-label">Note</label>
+          {{ form.note }}
+        </div>
+      </div>
+    </div>
+    <div class="card-footer d-flex justify-content-end gap-2">
+      <button type="submit" class="btn btn-success">Create Invoice</button>
+      <a href="{% url 'admin_add_invoice' %}" class="btn btn-outline-secondary">Clear</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

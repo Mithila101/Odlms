@@ -1,0 +1,16 @@
+{% extends "core/base_admin.html" %}
+{% block title %}Delete Report{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="card shadow-sm p-4">
+    <h3>Delete Lab Report</h3>
+    <p>Are you sure you want to delete the report for booking <strong>#{{ report.booking.id }}</strong>?</p>
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">Yes, Delete</button>
+      <a href="{% url 'admin_lab_report_list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

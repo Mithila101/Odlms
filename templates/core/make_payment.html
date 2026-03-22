@@ -1,0 +1,17 @@
+{% extends "core/base_patient.html" %}
+{% block title %}Make Payment{% endblock %}
+{% block content %}
+<div class="container py-4" style="max-width:500px;">
+  <h3>Make Payment for Invoice {{ invoice.invoice_number }}</h3>
+  <p><strong>Total:</strong> {{ invoice.total_amount }}</p>
+  <p><strong>Paid:</strong> {{ invoice.paid_amount }}</p>
+  <p><strong>Due:</strong> {{ invoice.due_amount }}</p>
+  <hr>
+  <form method="post">
+    {% csrf_token %}
+    <label class="form-label">Enter Amount:</label>
+    <input type="number" name="amount" class="form-control" step="0.01" min="1" max="{{ invoice.due_amount }}" required>
+    <button class="btn btn-success mt-3">Submit Payment</button>
+  </form>
+</div>
+{% endblock %}

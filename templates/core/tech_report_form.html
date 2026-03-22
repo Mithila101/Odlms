@@ -1,0 +1,37 @@
+{% extends "core/base_labtechnician.html" %}
+{% block title %}{{ mode|title }} Report{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width: 800px;">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h3 class="mb-3">{{ mode|title }} Lab Report</h3>
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label class="form-label">Booking</label>
+          {{ form.booking }}
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Report File (PDF/Image)</label>
+          {{ form.report_file }}
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Result Note</label>
+          {{ form.result_note }}
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Status</label>
+          {{ form.status }}
+        </div>
+
+        <div class="d-flex gap-2">
+          <button class="btn btn-success" type="submit">Save</button>
+          <a href="{% url 'tech_report_list' %}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

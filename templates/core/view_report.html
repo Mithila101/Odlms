@@ -1,0 +1,38 @@
+{% extends "core/base_patient.html" %}
+{% block title %}View Report{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h3 class="mb-3">Report for Booking #{{ report.booking.id }}</h3>
+
+  {% if report.report_file %}
+    {% if is_pdf %}
+      <div class="ratio ratio-16x9 mb-3">
+        <iframe src="{{ report.report_file.url }}" title="Report PDF"></iframe>
+      </div>
+    {% else %}
+      <p class="mb-3">
+        File: <a href="{{ report.report_file.url }}" target="_blank">{{ report.report_file.name }}</a>
+      </p>
+    {% endif %}
+  {% else %}
+    <div class="alert alert-warning">No file attached for this report.</div>
+  {% endif %}
+
+  {% if report.result_note %}
+    <div class="card">
+      <div class="card-body">
+        <h6 class="mb-2">Notes</h6>
+        <p class="mb-0">{{ report.result_note|linebreaks }}</p>
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="mt-3 d-flex gap-2">
+    {% if report.report_file %}
+      <a href="{% url 'download_report' report.id %}" class="btn btn-outline-secondary">Download</a>
+    {% endif %}
+    <a href="{% url 'patient_report_list' %}" class="btn btn-outline-primary">Back to list</a>
+  </div>
+</div>
+{% endblock %}

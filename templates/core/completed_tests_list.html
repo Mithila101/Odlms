@@ -1,0 +1,103 @@
+{% extends "core/base_labtechnician.html" %}
+{% block title %}Completed Tests{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h2 class="mb-3">🧪 Completed Tests (Samples Collected)</h2>
+
+  <div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>Booking</th>
+          <th>Patient</th>
+          <th>Doctor</th>
+          <th>Tests</th>
+          <th>Collected At</th>
+          <th>Payment</th>
+          <th>Due</th>
+          <th>Report</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in bookings %}
+        <tr>
+          <td>{{ forloop.counter0|add:page_obj.start_index }}</td>
+          <td>#{{ b.id }}</td>
+          <td>{{ b.patient.ptName }}</td>
+          <td>{% if b.doctor %}{{ b.doctor.drName }}{% else %}-{% endif %}</td>
+
+          <td>
+            {% for t in b.tests.all %}
+              <span class="badge bg-secondary">{{ t.ltName }}</span>
+            {% endfor %}
+          </td>
+
+          <td>{{ b.sample_collected_at|date:"Y-m-d H:i" }}</td>
+
+          <td>
+            {% if b.invoice.payment_status == "PAID" %}
+              <span class="badge bg-success">PAID</span>
+            {% else %}
+              <span class="badge bg-danger">DUE</span>
+            {% endif %}
+          </td>
+
+          <td>
+            {% if b.invoice.due_amount > 0 %}
+              <span class="text-danger fw-semibold">৳ {{ b.invoice.due_amount }}</span>
+            {% else %}
+              <span class="text-success fw-semibold">৳ 0</span>
+            {% endif %}
+          </td>
+
+          <td class="d-flex gap-2">
+            {% with rep=b.reports.all|first %}
+              {% if rep %}
+                {% if rep.report_file %}
+                  <a href="{% url 'tech_report_edit' rep.id %}" class="btn btn-sm btn-outline-primary">
+                    Edit Report
+                  </a>
+                {% else %}
+                  <a href="{% url 'tech_report_edit' rep.id %}" class="btn btn-sm btn-success">
+                    Upload Report
+                  </a>
+                {% endif %}
+              {% else %}
+                <a href="{% url 'tech_report_create' %}?booking={{ b.id }}" class="btn btn-sm btn-success">
+                  Upload Report
+                </a>
+              {% endif %}
+            {% endwith %}
+          </td>
+        </tr>
+
+        {% empty %}
+        <tr><td colspan="9" class="text-center py-4">No collected samples.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if page_obj.paginator.num_pages > 1 %}
+  <nav aria-label="pagination">
+    <ul class="pagination justify-content-center">
+      {% if page_obj.has_previous %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">« Prev</a></li>
+      {% else %}
+        <li class="page-item disabled"><span class="page-link">« Prev</span></li>
+      {% endif %}
+
+      <li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span></li>
+
+      {% if page_obj.has_next %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next »</a></li>
+      {% else %}
+        <li class="page-item disabled"><span class="page-link">Next »</span></li>
+      {% endif %}
+    </ul>
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}

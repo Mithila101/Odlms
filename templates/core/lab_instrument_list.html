@@ -1,0 +1,46 @@
+{% extends "core/base_admin.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Lab Instruments</h2>
+  <table class="table table-bordered table-striped">
+    <thead class="table-primary">
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Code</th>
+        <th>Prod. Cost</th>
+        <th>Patient Cost</th>
+        <th>Created At</th>
+        <th>Employee ID</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for instrument in instruments %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ instrument.liName }}</td>
+        <td>{{ instrument.liCode }}</td>
+        <td>{{ instrument.liProdCost }}</td>
+        <td>{{ instrument.liPtCost }}</td>
+        <td>{{ instrument.created_at }}</td>
+        <td>{{ instrument.empIuid }}</td>
+        <td>
+  <a href="{% url 'edit_lab_instrument' instrument.pk %}" class="btn btn-sm btn-warning">
+    <i class="bi bi-pencil-square"></i> Edit
+  </a>
+  <a href="{% url 'delete_lab_instrument' instrument.pk %}" class="btn btn-sm btn-danger">
+    <i class="bi bi-trash"></i> Delete
+  </a>
+</td>
+
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="8" class="text-center">No Instruments Found</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

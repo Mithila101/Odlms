@@ -1,0 +1,111 @@
+{% extends "core/base_receptionist.html" %}  {# যেটা তোমার receptionist layout #}
+
+{% block title %}Convert Appointment → Register Patient{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">Convert Appointment #{{ appt.id }} → Register Patient</h5>
+          <small>{{ appt.created_at|date:"Y-m-d H:i" }}</small>
+        </div>
+        <div class="card-body">
+
+          <p class="text-muted mb-3">
+            এই appointment থেকে রোগীর তথ্য যাচাই করে নিচে ফর্মটি পূরণ করুন। 
+            সাবমিট করলে Patient account তৈরি/আপডেট হবে।
+          </p>
+
+          <form method="post" class="row g-3">
+            {% csrf_token %}
+
+            <div class="col-md-6">
+              <label class="form-label">Patient Name</label>
+              <input type="text" name="ptName" class="form-control"
+                     value="{{ appt.name }}" required>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Mobile</label>
+              <input type="text" name="ptMobile" class="form-control"
+                     value="{{ appt.phone }}" required>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <input type="email" name="ptEmail" class="form-control"
+                     value="{{ appt.email }}">
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Age</label>
+              <input type="number" min="0" name="ptAge" class="form-control" value="0">
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Gender</label>
+              <select name="ptGender" class="form-select">
+                <option value="">-- Select --</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Marital Status</label>
+              <select name="ptMaritalStatus" class="form-select">
+                <option value="">-- Select --</option>
+                <option value="Single">Single</option>
+                <option value="Married">Married</option>
+                <option value="Divorced">Divorced</option>
+                <option value="Widowed">Widowed</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Blood Group</label>
+              <select name="ptBloodGroup" class="form-select">
+                <option value="">-- Select --</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+              </select>
+            </div>
+
+            <div class="col-12">
+              <div class="alert alert-info small">
+                এই রোগীর জন্য ডিফল্ট পাসওয়ার্ড হিসেবে <b>123456</b> সেট হবে 
+                (পরে patient panel থেকে change করা যাবে)।
+              </div>
+            </div>
+
+            <div class="col-12 d-flex justify-content-between">
+              <a href="{% url 'receptionist_appointment_inbox' %}" class="btn btn-outline-secondary">
+                ← Back to Appointment Inbox
+              </a>
+              <button type="submit" class="btn btn-primary">
+                ✅ Register / Update Patient
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+        <div class="card-footer small text-muted">
+          Department: <strong>{{ appt.department }}</strong> &nbsp; | &nbsp;
+          Doctor: <strong>{{ appt.doctor_name }}</strong> &nbsp; | &nbsp;
+          Message: {{ appt.message|default:"(no message)" }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

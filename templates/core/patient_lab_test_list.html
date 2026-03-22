@@ -1,0 +1,101 @@
+{% extends "core/base_patient.html" %}
+{% load static %}
+{% block title %}Lab Test List{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h2 class="mb-3">Available Lab Tests</h2>
+
+  <!-- Filters -->
+  <form method="get" class="row g-2 align-items-end mb-3">
+    <div class="col-md-4">
+      <label class="form-label">Search (name/code)</label>
+      <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="e.g. CBC, FBS, THY001">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Category</label>
+      <select name="category" class="form-select">
+        <option value="">All</option>
+        {% for c in categories %}
+          <option value="{{ c.id }}" {% if selected_category|default:'' == c.id|stringformat:'s' %}selected{% endif %}>{{ c.tcatName }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Min Price</label>
+      <input type="number" name="price_min" class="form-control" value="{{ price_min }}">
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Max Price</label>
+      <input type="number" name="price_max" class="form-control" value="{{ price_max }}">
+    </div>
+    <div class="col-md-1 d-grid">
+      <button class="btn btn-primary">Filter</button>
+    </div>
+  </form>
+
+  <!-- List -->
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>Test Name</th>
+          <th>Code</th>
+          <th>Category</th>
+          <th class="text-end">Patient Price</th>
+          <th style="width: 140px;">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if page_obj.object_list %}
+          {% for t in page_obj.object_list %}
+          <tr>
+            <td>{{ forloop.counter0|add:page_obj.start_index }}</td>
+            <td>{{ t.ltName }}</td>
+            <td><span class="badge bg-secondary">{{ t.ltCode }}</span></td>
+            <td>{{ t.ltCategory.tcatName }}</td>
+            <td class="text-end">{{ t.ltPtCost }}</td>
+            <td>
+              <!-- Booking next step: wire this to booking view when ready -->
+              <a href="#" class="btn btn-sm btn-outline-primary disabled" title="Booking flow coming next">
+                Book
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="6" class="text-center py-4">No tests found.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  {% if page_obj.paginator.num_pages > 1 %}
+  <nav aria-label="pagination">
+    <ul class="pagination justify-content-center">
+      {% if page_obj.has_previous %}
+      <li class="page-item">
+        <a class="page-link" href="?q={{ q }}&category={{ selected_category }}&price_min={{ price_min }}&price_max={{ price_max }}&page={{ page_obj.previous_page_number }}">Prev</a>
+      </li>
+      {% else %}
+      <li class="page-item disabled"><span class="page-link">Prev</span></li>
+      {% endif %}
+
+      <li class="page-item disabled">
+        <span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+      </li>
+
+      {% if page_obj.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="?q={{ q }}&category={{ selected_category }}&price_min={{ price_min }}&price_max={{ price_max }}&page={{ page_obj.next_page_number }}">Next</a>
+      </li>
+      {% else %}
+      <li class="page-item disabled"><span class="page-link">Next</span></li>
+      {% endif %}
+    </ul>
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}

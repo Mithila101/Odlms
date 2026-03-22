@@ -1,0 +1,107 @@
+{% extends "core/base_patient.html" %}
+{% block title %}New Test Booking{% endblock %}
+
+{% block content %}
+<style>
+  /* ✅ ছোট multi-select বক্স: উচ্চতা সীমিত + স্ক্রল */
+  .compact-select {
+    min-height: 110px;
+    max-height: 150px;
+    overflow: auto;
+  }
+  /* কার্ড/ফর্মে একটু টাইট প্যাডিং */
+  .card.compact > .card-body { padding: 1rem 1.25rem; }
+  .form-label { margin-bottom: .35rem; }
+  .gap-6 { gap: 1.25rem; }
+</style>
+
+<div class="container py-3" style="max-width: 960px;">
+  <div class="card shadow-sm compact">
+    <div class="card-body">
+      <h2 class="mb-3 text-center">🧪 New Test Booking</h2>
+
+      <form method="post" id="bookingForm">
+        {% csrf_token %}
+
+        <!-- Row 1: Doctor | Tests -->
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Doctor</label>
+            {{ form.doctor }}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Tests</label>
+            {{ form.tests }}
+            <div class="small text-muted mt-1"></div>
+          </div>
+        </div>
+
+        <!-- Row 2: Date | Time -->
+        <div class="row g-3 mt-1">
+          <div class="col-md-6">
+            <label class="form-label">Appointment date</label>
+            {{ form.appointment_date }}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Appointment time</label>
+            {{ form.appointment_time }}
+          </div>
+        </div>
+
+        <!-- Row 3: Payment | Pay now -->
+        <div class="row g-3 mt-1">
+          <div class="col-md-6">
+            <label class="form-label">Payment method</label>
+            {{ form.payment_method }}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Pay now (optional)</label>
+            <input type="number" step="1" min="0" class="form-control form-control-sm" name="pay_now" id="pay_now" value="0">
+          </div>
+        </div>
+
+        <!-- Summary + Submit -->
+        <div class="card mt-3">
+          <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-6">
+            <div>
+              <div><strong>Total:</strong> <span id="total_amount">0</span> ৳</div>
+              <div><strong>Pay Now:</strong> <span id="pay_now_show">0</span> ৳</div>
+              <div><strong>Due:</strong> <span id="due_amount">0</span> ৳</div>
+            </div>
+            <button class="btn btn-success btn-lg" type="submit">Submit Booking</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- prices dict safely -->
+{{ test_prices|json_script:"test-prices" }}
+
+<script>
+  const TEST_PRICES = JSON.parse(document.getElementById('test-prices').textContent);
+
+  const totalEl = document.getElementById('total_amount');
+  const dueEl = document.getElementById('due_amount');
+  const payNowInput = document.getElementById('pay_now');
+  const payNowShow = document.getElementById('pay_now_show');
+
+  const testSelect = document.querySelector('select[name="{{ form.tests.name }}"]');
+
+  function recalc() {
+    let total = 0;
+    const selectedVals = Array.from(testSelect.selectedOptions).map(o => o.value);
+    selectedVals.forEach(v => total += Number(TEST_PRICES[v] || 0));
+    const payNow = Math.max(0, Math.min(Number(payNowInput.value || 0), total));
+    totalEl.textContent = total;
+    payNowShow.textContent = payNow;
+    dueEl.textContent = Math.max(total - payNow, 0);
+    payNowInput.setAttribute('max', String(total));
+  }
+
+  testSelect.addEventListener('change', recalc);
+  payNowInput.addEventListener('input', recalc);
+  recalc();
+</script>
+{% endblock %}

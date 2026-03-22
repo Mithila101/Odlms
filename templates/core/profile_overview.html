@@ -1,0 +1,41 @@
+{% extends "core/base_admin.html" %}
+{% block title %}Admin Profile{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="m-0">👤 Admin Profile</h2>
+    <div class="d-flex gap-2">
+      <a href="{% url 'admin_profile_edit' %}" class="btn btn-primary">Edit Profile</a>
+      <a href="{% url 'admin_profile_password' %}" class="btn btn-outline-secondary">Change Password</a>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="card shadow-sm p-3">
+        <h5 class="mb-3">Basic Info</h5>
+        <dl class="row mb-0">
+          <dt class="col-4">Name</dt><dd class="col-8">{{ emp.empName }}</dd>
+          <dt class="col-4">UID</dt><dd class="col-8">{{ emp.empUID }}</dd>
+          <dt class="col-4">Role</dt><dd class="col-8">{{ emp.empRole|title }}</dd>
+          <dt class="col-4">Email</dt><dd class="col-8">{{ emp.empEmail }}</dd>
+          <dt class="col-4">Mobile</dt><dd class="col-8">{{ emp.empMobile }}</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card shadow-sm p-3">
+        <h5 class="mb-3">Job Details</h5>
+        <dl class="row mb-0">
+          <dt class="col-4">Gender</dt><dd class="col-8">{{ emp.gender|default:"—" }}</dd>
+          <dt class="col-4">Department</dt><dd class="col-8">{{ emp.department|default:"—" }}</dd>
+          <dt class="col-4">Designation</dt><dd class="col-8">{{ emp.designation|default:"—" }}</dd>
+          <dt class="col-4">Joining Date</dt><dd class="col-8">{{ emp.joining_date|date:"Y-m-d"|default:"—" }}</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

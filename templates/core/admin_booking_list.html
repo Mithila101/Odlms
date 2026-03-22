@@ -1,0 +1,39 @@
+{% extends "core/base_admin.html" %}
+{% block title %}All Bookings{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h2>All Bookings</h2>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Patient</th>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for b in bookings %}
+      <tr>
+        <td>{{ b.id }}</td>
+        <td>{{ b.patient.ptName }}</td>
+        <td>{{ b.doctor.drName }}</td>
+        <td>{{ b.appointment_date }}</td>
+        <td>{{ b.appointment_time }}</td>
+        <td>{{ b.status }}</td>
+        <td>
+          {% if b.status == "PENDING" %}
+            <a href="{% url 'approve_booking' b.id %}" class="btn btn-sm btn-success">Approve</a>
+          {% else %}
+            <span class="text-muted">Approved</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "core/base_doctor.html" %}
+{% block title %}Report Detail{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="m-0">Report #{{ report.id }} — Booking #{{ report.booking.id }}</h3>
+    <div class="d-flex gap-2">
+      <a href="{% url 'doctor_pending_tests' %}" class="btn btn-outline-secondary">Back</a>
+      {% if report.status == "PENDING" or report.status == "IN_PROGRESS" %}
+      <form method="post" action="{% url 'doctor_report_approve' report.id %}" onsubmit="return confirm('Approve & sign this report?');">
+        {% csrf_token %}
+        <button class="btn btn-success">Approve & Sign</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="card p-3">
+        <h5 class="mb-2">Patient</h5>
+        <div><b>Name:</b> {{ report.booking.patient.ptName }}</div>
+        <div><b>Mobile:</b> {{ report.booking.patient.ptMobile }}</div>
+        <div><b>Status:</b> <span class="badge {% if report.status in 'COMPLETED,DELIVERED' %}bg-success{% else %}bg-warning text-dark{% endif %}">{{ report.status }}</span></div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card p-3">
+        <h5 class="mb-2">Tests</h5>
+        <ul class="m-0">
+          {% for t in report.booking.tests.all %}
+            <li>{{ t.ltName }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  {% if report.report_file %}
+  <div class="card p-3 mt-3">
+    <h5 class="mb-2">Attached Report</h5>
+    <a class="btn btn-sm btn-outline-primary" href="{{ report.report_file.url }}" target="_blank">Open File</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

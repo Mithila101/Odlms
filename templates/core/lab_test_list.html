@@ -1,0 +1,64 @@
+{% extends "core/base_admin.html" %}
+{% load static %}
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Lab Test List</h2>
+    <a href="{% url 'add_lab_test' %}" class="btn btn-primary">
+      <i class="bi bi-plus-circle"></i> Add New Test
+    </a>
+  </div>
+
+  <div class="table-responsive shadow-sm rounded">
+    <table id="labTestTable" class="table table-striped table-bordered align-middle">
+      <thead class="table-primary text-center">
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Code</th>
+          <th>Production Cost</th>
+          <th>Patient Cost</th>
+          <th>Category</th>
+          <th>Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for test in tests %}
+        <tr>
+          <td class="text-center">{{ forloop.counter }}</td>
+          <td>{{ test.ltName }}</td>
+          <td>{{ test.ltCode }}</td>
+          <td>{{ test.ltProdCost }}</td>
+          <td>{{ test.ltPtCost }}</td>
+          <td>{{ test.ltCategory.tcatName }}</td>
+          <td>{{ test.ltDate }}</td>
+          <td class="text-center">
+            <a href="{% url 'edit_labtest' test.pk %}" class="btn btn-sm btn-warning me-1">
+              <i class="bi bi-pencil-square"></i>
+            </a>
+            <form method="post" action="{% url 'delete_labtest' test.pk %}" style="display:inline;">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-sm btn-danger"
+                onclick="return confirm('Are you sure you want to delete this test?');">
+                <i class="bi bi-trash"></i>
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="8" class="text-center text-muted">No Lab Tests Available</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  $(document).ready(function () {
+    $('#labTestTable').DataTable();
+  });
+</script>
+{% endblock %}

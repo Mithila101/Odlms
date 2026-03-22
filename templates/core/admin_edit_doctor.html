@@ -1,0 +1,90 @@
+{% extends "core/base_admin.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Edit Doctor - {{ doctor.drName }}</h2>
+{% if form.errors %}
+  <div class="alert alert-danger">
+    <strong>Please fix the errors below:</strong>
+    {{ form.errors }}
+  </div>
+{% endif %}
+
+
+  <form method="post" class="row g-3">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <div class="col-md-6">
+      <label class="form-label">Full Name</label>
+      {{ form.drName }}
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Gender</label>
+      {{ form.drGender }}
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Religion</label>
+      {{ form.drReligion }}
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Blood Group</label>
+      {{ form.drBloodg }}
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Age</label>
+      {{ form.drAge }}
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Birthday</label>
+      {{ form.drBirthday }}
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Mobile</label>
+      {{ form.drMobile }}
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Email</label>
+      {{ form.drEmail }}
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Marital Status</label>
+      {{ form.drMaritals }}
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Address</label>
+      {{ form.drAddress }}
+    </div>
+
+<div class="mb-3">
+  <label class="form-label">Employee (Assign)</label>
+  {{ form.emp }}
+  {% if form.emp.errors %}
+    <div class="text-danger small">{{ form.emp.errors }}</div>
+  {% endif %}
+</div>
+
+
+
+    <div class="col-md-6">
+      <label class="form-label">Password (leave blank to keep old)</label>
+      {{ form.drPassword }}
+    </div>
+
+    <div class="col-12 text-end">
+      <button type="submit" class="btn btn-success">
+        <i class="bi bi-save"></i> Update
+      </button>
+      <a href="{% url 'admin_doctor_list' %}" class="btn btn-secondary">Back</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

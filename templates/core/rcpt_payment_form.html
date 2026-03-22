@@ -1,0 +1,47 @@
+{% extends "core/base_receptionist.html" %}
+{% block title %}Collect Payment{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h4 class="mb-3">💳 Collect Payment</h4>
+
+      <div class="row mb-3 small">
+        <div class="col-md-3"><b>Invoice:</b> {{ invoice.invoice_number }}</div>
+        <div class="col-md-3"><b>Patient:</b> {{ invoice.patient_name }}</div>
+        <div class="col-md-3"><b>Mobile:</b> {{ invoice.patient_mobile }}</div>
+        <div class="col-md-3"><b>Status:</b> {{ invoice.payment_status }}</div>
+      </div>
+      <div class="row mb-3 small">
+        <div class="col-md-3"><b>Total:</b> ৳{{ invoice.total_amount }}</div>
+        <div class="col-md-3"><b>Paid:</b> ৳{{ invoice.paid_amount }}</div>
+        <div class="col-md-3"><b>Due:</b> <span class="text-danger">৳{{ invoice.due_amount }}</span></div>
+      </div>
+
+      <form method="post" class="row g-3">
+        {% csrf_token %}
+        <div class="col-md-4">
+          <label class="form-label">Amount</label>
+          {{ form.amount }}
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Method</label>
+          {{ form.method }}
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Reference / Txn ID</label>
+          {{ form.reference }}
+        </div>
+        <div class="col-12">
+          <label class="form-label">Note</label>
+          {{ form.note }}
+        </div>
+        <div class="col-12 d-flex gap-2">
+          <button class="btn btn-primary">Receive</button>
+          <a href="{% url 'rcpt_payment_lookup' %}" class="btn btn-outline-secondary">Back</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

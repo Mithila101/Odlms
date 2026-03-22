@@ -1,0 +1,63 @@
+{% extends "core/base_patient.html" %}
+{% block title %}Invoice List{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h2 class="mb-3">💳 My Invoices</h2>
+
+  <table class="table table-striped table-hover align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>#</th>
+        <th>Invoice No</th>
+        <th>Date</th>
+        <th>Total</th>
+        <th>Paid</th>
+        <th>Due</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for inv in invoices %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td><span class="badge bg-secondary">{{ inv.invoice_number }}</span></td>
+        <td>{{ inv.created_at|date:"Y-m-d H:i" }}</td>
+        <td>{{ inv.total_amount }} ৳</td>
+        <td>{{ inv.paid_amount }} ৳</td>
+        <td>
+          {% if inv.due_amount|floatformat:2 == "0.00" or inv.due_amount == 0 %}
+            <span class="text-success">0 ৳</span>
+          {% else %}
+            <span class="text-danger">{{ inv.due_amount }} ৳</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if inv.payment_status == "PAID" %}
+            <span class="badge bg-success">Paid</span>
+          {% else %}
+            <span class="badge bg-warning text-dark">Due</span>
+          {% endif %}
+        </td>
+        <td class="d-flex gap-2">
+          <a class="btn btn-sm btn-outline-primary" href="{% url 'view_invoice' inv.booking_id %}">
+            View
+          </a>
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'download_invoice_pdf' inv.id %}">
+            Download PDF
+          </a>
+          {% if inv.due_amount > 0 %}
+            <a class="btn btn-sm btn-outline-success" href="{% url 'make_payment' inv.booking_id %}">
+              Pay Due
+            </a>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="8" class="text-center py-4">No invoices found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

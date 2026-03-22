@@ -1,0 +1,60 @@
+{% extends "core/base_admin.html" %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">Edit Lab Test</h4>
+    </div>
+    <div class="card-body">
+      <form method="post" novalidate>
+        {% csrf_token %}
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="id_ltName" class="form-label">Test Name</label>
+            {{ form.ltName|add_class:"form-control" }}
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="id_ltCode" class="form-label">Test Code</label>
+            {{ form.ltCode|add_class:"form-control" }}
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="id_ltProdCost" class="form-label">Production Cost</label>
+            {{ form.ltProdCost|add_class:"form-control" }}
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="id_ltPtCost" class="form-label">Patient Cost</label>
+            {{ form.ltPtCost|add_class:"form-control" }}
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="id_ltCategory" class="form-label">Category</label>
+            {{ form.ltCategory|add_class:"form-select" }}
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="id_ltDate" class="form-label">Date</label>
+            {{ form.ltDate|add_class:"form-control" }}
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between">
+          <a href="{% url 'lab_test_list' %}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Back
+          </a>
+          <button type="submit" class="btn btn-success">
+            <i class="bi bi-save"></i> Update Test
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

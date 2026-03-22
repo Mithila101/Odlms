@@ -1,0 +1,111 @@
+{% extends "core/base_admin.html" %}
+{% block title %}Edit Employee{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'admin_employee_list' %}">Employees</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Edit</li>
+      </ol>
+    </nav>
+    <div class="d-flex gap-2">
+      <a href="{% url 'admin_employee_list' %}" class="btn btn-outline-secondary">← Back</a>
+      {% if emp.is_active is not None %}
+      <form method="post" action="{% url 'admin_toggle_employee_active' emp.id %}">
+        {% csrf_token %}
+        {% if emp.is_active %}
+          <button class="btn btn-outline-warning" onclick="return confirm('Deactivate this employee?')">Deactivate</button>
+        {% else %}
+          <button class="btn btn-outline-success" onclick="return confirm('Activate this employee?')">Activate</button>
+        {% endif %}
+      </form>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-white border-0 py-3">
+      <h5 class="mb-0">Edit Employee — {{ emp.empName }}</h5>
+    </div>
+    <div class="card-body">
+      <form method="post" class="row g-3">
+        {% csrf_token %}
+
+        <div class="col-md-4">
+          <label class="form-label">Employee UID</label>
+          {{ form.empUID }}
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Name</label>
+          {{ form.empName }}
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Mobile</label>
+          {{ form.empMobile }}
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Email</label>
+          {{ form.empEmail }}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Role</label>
+          {{ form.empRole }}
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Department</label>
+          {{ form.department }}
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Designation</label>
+          {{ form.designation }}
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Gender</label>
+          {{ form.gender }}
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Joining Date</label>
+          {{ form.joining_date }}
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">New Password</label>
+          {{ form.new_password }}
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Confirm Password</label>
+          {{ form.confirm_password }}
+        </div>
+
+        {% if form.errors %}
+        <div class="col-12">
+          <div class="alert alert-danger">
+            <strong>Fix the errors:</strong>
+            <ul class="mb-0">
+              {% for field in form %}
+                {% for err in field.errors %}
+                  <li><strong>{{ field.label }}:</strong> {{ err }}</li>
+                {% endfor %}
+              {% endfor %}
+              {% for err in form.non_field_errors %}
+                <li>{{ err }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+        {% endif %}
+
+        <div class="col-12 d-flex gap-2">
+          <button class="btn btn-primary">Save Changes</button>
+          <a href="{% url 'admin_employee_list' %}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

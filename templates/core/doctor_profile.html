@@ -1,0 +1,91 @@
+{% extends "core/base_doctor.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container py-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>🩺 Doctor Profile</h3>
+    <a href="{% url 'doctor_dashboard' %}" class="btn btn-outline-secondary">← Back</a>
+  </div>
+
+  {% for m in messages %}
+    <div class="alert alert-{{ m.tags }} alert-dismissible fade show" role="alert">
+      {{ m }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  {% endfor %}
+
+  <div class="row g-3">
+    <!-- Profile Card -->
+    <div class="col-md-4">
+      <div class="card shadow-sm text-center">
+        <div class="card-body">
+          <img src="{{ doctor.photo_url }}"
+               class="rounded-circle mb-2"
+               width="110" height="110"
+               style="object-fit:cover"
+               alt="avatar">
+
+          <h5 class="mb-0">{{ doctor.drName }}</h5>
+          <small class="text-muted">Doctor</small>
+
+          <hr>
+          <p class="mb-1"><strong>Mobile:</strong> {{ doctor.drMobile }}</p>
+          <p class="mb-1"><strong>Email:</strong> {{ doctor.drEmail }}</p>
+
+          <a href="{% url 'doctor_change_password' %}" class="btn btn-outline-primary w-100 mt-3">
+            🔐 Change Password
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Form -->
+    <div class="col-md-8">
+      <div class="card shadow-sm">
+        <div class="card-header bg-white">
+          <h5 class="mb-0">Edit Profile</h5>
+        </div>
+
+        <div class="card-body">
+          <form method="post" enctype="multipart/form-data" class="row g-3">
+            {% csrf_token %}
+
+            <div class="col-md-6">
+              <label class="form-label">Full Name</label>
+              {{ form.drName }}
+              {% for e in form.drName.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Mobile</label>
+              {{ form.drMobile }}
+              {% for e in form.drMobile.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+            </div>
+
+            <div class="col-md-12">
+              <label class="form-label">Email</label>
+              {{ form.drEmail }}
+              {% for e in form.drEmail.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+            </div>
+
+            <div class="col-md-12">
+              <label class="form-label">Profile Photo</label>
+              {{ form.photo }}
+              {% for e in form.photo.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+              <div class="form-text">JPG/PNG recommended.</div>
+            </div>
+
+            <div class="col-12">
+              <button class="btn btn-success">💾 Save Changes</button>
+            </div>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
